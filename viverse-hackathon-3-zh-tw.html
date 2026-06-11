@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIVERSE Hackathon III · 第三屆創作黑客松</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --v-blue:#009DE7;--v-pink:#E1547F;--v-navy:#2D479C;--v-bg:#121216;--v-popup:#1D1D24;
+  --c-green:#3DD68C;--c-teal:#00C2CB;--c-purple:#7C5CBF;--c-purple-light:#A98EE0;
+  --c-yellow:#F5C842;--c-orange:#F57C32;--c-red:#E8524A;
+  --cyan:var(--v-blue);--blue:var(--v-navy);--pink:var(--v-pink);
+  --purple:var(--c-purple);--purple-light:var(--c-purple-light);
+  --gold:var(--c-yellow);--green:var(--c-green);
+  --dark:#121216;--dark-2:#0E0E14;--dark-3:#1D1D24;
+  --gray:#596677;--gray-mid:#6E7C8E;--gray-light:#D5E2F2;--white:#FFFFFF;
+  --n40:#6E7C8E;--n20:#D5E2F2;
+  --grad-main:linear-gradient(135deg,#4FD8F5,#00B3E3,#7B4FD8);
+  --grad-accent:linear-gradient(135deg,#A855F7,#E040FB);
+  --grad-warm:linear-gradient(135deg,#F5C842,#F57C32);
+  --grad-green:linear-gradient(135deg,#00C2CB,#3DD68C);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans TC','Roboto',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden;line-height:1.7;}
+
+/* ── NAV ── */
+.sticky-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,15,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(79,216,245,.12);padding:0 40px;height:60px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Roboto',sans-serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;gap:22px;list-style:none;}
+.nav-links a{font-size:12px;color:var(--gray-mid);text-decoration:none;letter-spacing:.04em;transition:color .2s;}
+.nav-links a:hover{color:var(--cyan);}
+.nav-cta{background:var(--grad-main);color:var(--dark)!important;font-weight:700!important;padding:8px 22px;border-radius:100px;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:48px 40px 60px;position:relative;overflow:hidden;background:var(--dark-2);background-image:url('https://ollienicklin.com/images/title-image3.jpg');background-size:cover;background-position:center top;background-repeat:no-repeat;}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.hero-bg::before{content:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(79,216,245,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,216,245,.04) 1px,transparent 1px);background-size:60px 60px;animation:gridPulse 4s ease-in-out infinite;z-index:1;}
+@keyframes gridPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.2;animation:float 6s ease-in-out infinite;z-index:2;}
+.orb-1{width:500px;height:500px;background:var(--purple);top:-100px;left:-100px;}
+.orb-2{width:400px;height:400px;background:var(--cyan);bottom:-50px;right:-50px;animation-delay:-3s;}
+.orb-3{width:300px;height:300px;background:var(--pink);top:40%;left:50%;animation:float3 6s ease-in-out infinite;animation-delay:-1.5s;}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-20px)}}
+@keyframes float3{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(calc(-50% + 20px),calc(-50% - 20px))}}
+.scanline{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:2;}
+.hero-eyebrow,.hero-title,.hero-roman,.hero-tagline,.hero-ctas,.hero-stats,.lang-link{position:relative;z-index:3;}
+.hero-eyebrow{font-size:12px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;margin-bottom:24px;display:inline-flex;align-items:center;gap:12px;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:40px;height:1px;background:var(--cyan);opacity:.5;}
+.hero-title{font-family:'Roboto',sans-serif;font-size:clamp(56px,8vw,96px);font-weight:700;line-height:1;letter-spacing:-.02em;margin-bottom:8px;}
+.hero-title-line1{color:var(--white);}
+.hero-title-line2{background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-roman{font-size:clamp(12px,1.6vw,17px);color:var(--purple-light);letter-spacing:.2em;margin-bottom:40px;display:block;}
+.hero-tagline{font-size:clamp(16px,2.2vw,22px);color:var(--gray-light);max-width:720px;margin:0 auto 48px;line-height:1.8;font-weight:300;}
+.hero-tagline strong{color:var(--white);font-weight:700;}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+.btn-primary{display:inline-block;padding:16px 40px;background:var(--grad-main);color:var(--dark);font-weight:700;font-size:15px;letter-spacing:.04em;text-decoration:none;border-radius:100px;transition:opacity .2s,transform .2s;}
+.btn-primary:hover{opacity:.9;transform:translateY(-2px);}
+.btn-secondary{display:inline-block;padding:16px 40px;border:1px solid rgba(79,216,245,.4);color:var(--cyan);font-weight:600;font-size:15px;letter-spacing:.04em;text-decoration:none;border-radius:100px;transition:border-color .2s,background .2s,transform .2s;}
+.btn-secondary:hover{border-color:var(--cyan);background:rgba(79,216,245,.08);transform:translateY(-2px);}
+.hero-stats{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+.stat-pill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:12px 26px;text-align:center;}
+.stat-pill .stat-num{font-family:'Roboto',sans-serif;font-size:21px;font-weight:700;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+.stat-pill .stat-label{font-size:11px;color:var(--gray-mid);letter-spacing:.06em;}
+.lang-link{position:absolute;bottom:32px;right:40px;font-size:12px;color:var(--purple-light);text-decoration:none;letter-spacing:.1em;border-bottom:1px solid rgba(168,85,247,.4);padding-bottom:2px;transition:color .2s;}
+.lang-link:hover{color:var(--pink);}
+
+/* ── SHARED ── */
+section{position:relative;}
+.section-inner{max-width:1200px;margin:0 auto;padding:100px 40px;}
+.section-eyebrow{font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px;display:block;}
+.section-title{font-size:clamp(30px,4vw,50px);font-weight:700;line-height:1.2;letter-spacing:-.01em;margin-bottom:20px;}
+.section-title .accent{background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-title .accent-purple{background:var(--grad-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-lead{font-size:17px;color:var(--gray-light);line-height:1.8;max-width:640px;}
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(79,216,245,.15),transparent);}
+
+/* ── INTRO ── */
+.intro-section{background:var(--dark-2);border-top:1px solid rgba(79,216,245,.1);}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.tool-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.04em;border:1px solid;transition:transform .15s;}
+.chip:hover{transform:translateY(-2px);}
+.chip-cyan{border-color:var(--cyan);color:var(--cyan);background:rgba(0,157,231,.05);}
+.chip-purple{border-color:var(--purple-light);color:var(--purple-light);background:rgba(169,142,224,.05);}
+.chip-pink{border-color:var(--pink);color:var(--pink);background:rgba(225,84,127,.05);}
+.chip-gold{border-color:var(--gold);color:var(--gold);background:rgba(245,200,66,.05);}
+.terminal-card{background:#0D0D1A;border:1px solid rgba(0,157,231,.2);border-radius:12px;overflow:hidden;}
+.terminal-header{padding:12px 16px;background:rgba(0,157,231,.05);border-bottom:1px solid rgba(0,157,231,.1);display:flex;align-items:center;gap:8px;}
+.terminal-dot{width:10px;height:10px;border-radius:50%;}
+.terminal-dot.red{background:#FF5F57;}.terminal-dot.yellow{background:#FFBD2E;}.terminal-dot.green{background:#28CA41;}
+.terminal-title{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--gray-mid);margin-left:8px;}
+.terminal-body{padding:24px;font-family:'Roboto Mono',monospace;font-size:13px;line-height:1.9;}
+.t-prompt{color:var(--cyan);}.t-cmd{color:var(--white);}.t-output{color:var(--purple-light);}.t-comment{color:var(--gray);}.t-success{color:#3DD68C;}
+.t-cursor{display:inline-block;width:8px;height:14px;background:var(--cyan);animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ── STEPS ── */
+.steps-section{background:var(--dark);}
+.steps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:60px;}
+.step-card{background:var(--dark-3);padding:28px 20px;position:relative;transition:background .2s;}
+.step-card:hover{background:rgba(79,216,245,.04);}
+.step-card:first-child{border-radius:12px 0 0 12px;}.step-card:last-child{border-radius:0 12px 12px 0;}
+.step-num{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:.15em;margin-bottom:12px;display:block;}
+.step-icon{font-size:26px;margin-bottom:12px;display:block;}
+.step-title{font-weight:700;font-size:15px;margin-bottom:8px;color:var(--white);}
+.step-desc{font-size:13px;color:var(--gray-mid);line-height:1.7;}
+.step-connector{position:absolute;top:44px;right:-12px;color:var(--cyan);font-size:18px;z-index:1;opacity:.4;}
+.step-card:last-child .step-connector{display:none;}
+
+/* ── CATEGORIES ── */
+.categories-section{background:var(--dark-2);border-top:1px solid rgba(123,79,216,.15);}
+.categories-header{text-align:center;margin-bottom:60px;}
+.categories-header .section-lead{margin:0 auto;text-align:center;}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px;}
+.cat-card{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);transition:border-color .2s,transform .2s;background:var(--dark-3);}
+.cat-card:hover{border-color:rgba(79,216,245,.3);transform:translateY(-4px);}
+.cat-card-header{padding:26px 22px 18px;border-bottom:1px solid rgba(255,255,255,.06);}
+.cat-icon{font-size:30px;margin-bottom:12px;display:block;}
+.cat-name{font-size:17px;font-weight:700;margin-bottom:6px;line-height:1.3;}
+.cat-name.cyan{color:var(--cyan);}.cat-name.purple{color:var(--purple-light);}.cat-name.pink{color:var(--pink);}.cat-name.gold{color:var(--gold);}
+.cat-core{font-family:'Roboto Mono',monospace;font-size:9px;letter-spacing:.06em;margin-bottom:10px;opacity:.7;}
+.cat-core.cyan{color:var(--cyan);}.cat-core.purple{color:var(--purple-light);}.cat-core.pink{color:var(--pink);}.cat-core.gold{color:var(--gold);}
+.cat-desc{font-size:13px;color:var(--gray-mid);line-height:1.7;}
+.cat-card-body{padding:18px 22px;}
+.cat-examples-label{font-family:'Roboto Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:10px;display:block;}
+.cat-examples li{font-size:12px;color:var(--gray-light);padding:4px 0;padding-left:14px;position:relative;list-style:none;line-height:1.6;}
+.cat-examples li::before{content:'→';position:absolute;left:0;color:var(--cyan);font-family:'Roboto Mono',monospace;font-size:10px;}
+.cat-badge{display:inline-flex;align-items:center;gap:5px;margin-top:12px;padding:5px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.04em;background:rgba(245,158,11,.1);border:1px solid rgba(245,200,66,.3);color:var(--gold);}
+
+/* ── JUDGING ── */
+.judging-section{background:var(--dark);border-top:1px solid rgba(79,216,245,.08);}
+.judging-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:60px;}
+.judging-col-title{font-weight:700;font-size:13px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08);}
+.judging-col-title.cyan{color:var(--cyan);}.judging-col-title.purple{color:var(--purple-light);}.judging-col-title.pink{color:var(--pink);}.judging-col-title.gold{color:var(--gold);}
+.criteria-item{margin-bottom:15px;}
+.criteria-label{display:flex;justify-content:space-between;font-size:11px;color:var(--gray-light);margin-bottom:5px;}
+.criteria-pct{color:var(--cyan);}
+.criteria-bar{height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;}
+.criteria-sub{font-size:11px;color:var(--gray-mid);margin-top:5px;line-height:1.5;}
+.criteria-fill{height:100%;border-radius:2px;}
+.fill-cyan{background:linear-gradient(90deg,var(--blue),var(--cyan));}.fill-purple{background:linear-gradient(90deg,var(--purple),var(--purple-light));}.fill-pink{background:linear-gradient(90deg,var(--purple-light),var(--pink));}.fill-gold{background:linear-gradient(90deg,#D97706,var(--gold));}
+
+/* ── PRIZES ── */
+.prizes-section{background:var(--dark-2);}
+.prizes-header{text-align:center;margin-bottom:60px;}
+.prize-total{display:inline-block;font-family:'Roboto',sans-serif;font-size:clamp(42px,6vw,70px);font-weight:700;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;}
+.prize-total-label{font-size:12px;color:var(--gray-mid);letter-spacing:.08em;margin-bottom:48px;display:block;}
+.prizes-table{display:grid;grid-template-columns:120px repeat(4,1fr);gap:2px;background:rgba(255,255,255,.04);border-radius:12px;overflow:hidden;margin-bottom:40px;}
+.pt-header,.pt-cell{padding:15px 14px;background:var(--dark-3);}
+.pt-header{font-weight:700;font-size:12px;}
+.pt-header.col-cat{background:var(--dark-2);color:var(--gray-mid);font-size:10px;letter-spacing:.08em;}
+.pt-header.cyan{color:var(--cyan);text-align:center;font-size:11px;}.pt-header.purple{color:var(--purple-light);text-align:center;font-size:11px;}.pt-header.pink{color:var(--pink);text-align:center;font-size:11px;}.pt-header.gold{color:var(--gold);text-align:center;font-size:11px;}
+.pt-row-label{background:var(--dark-2);padding:13px 14px;display:flex;align-items:center;gap:7px;}
+.pt-row-label .medal{font-size:14px;}.pt-row-label .place{font-size:12px;font-weight:600;color:var(--gray-light);}
+.pt-cell{text-align:center;font-size:13px;font-weight:600;color:var(--white);display:flex;align-items:center;justify-content:center;}
+.pt-cell.top{font-size:15px;background:rgba(79,216,245,.04);}
+.special-awards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;}
+.special-card{background:var(--dark-3);border:1px solid rgba(160,160,180,.15);border-radius:10px;padding:22px 18px;text-align:center;transition:border-color .2s,transform .2s;}
+.special-card:hover{transform:translateY(-3px);}
+.special-icon{font-size:26px;margin-bottom:10px;display:block;}
+.special-name{font-weight:700;font-size:14px;color:var(--purple-light);margin-bottom:5px;}
+.special-prize{font-size:12px;color:var(--gray-mid);margin-bottom:7px;}
+.special-desc{font-size:11px;color:var(--gray);line-height:1.6;}
+
+/* ── RULES ── */
+.rules-section{background:var(--dark);}
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px;}
+.rules-block-title{font-weight:700;font-size:16px;color:var(--cyan);margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+.rule-item{display:flex;gap:13px;margin-bottom:16px;align-items:flex-start;}
+.rule-num{font-family:'Roboto Mono',monospace;font-size:10px;color:var(--cyan);background:rgba(0,157,231,.08);border:1px solid rgba(0,157,231,.2);border-radius:4px;padding:3px 7px;flex-shrink:0;margin-top:2px;}
+.rule-text{font-size:13px;color:var(--gray-light);line-height:1.7;}
+.rule-text strong{color:var(--white);}
+.rule-new{display:inline-block;font-size:9px;font-weight:700;background:rgba(0,157,231,.15);border:1px solid rgba(0,157,231,.4);color:var(--cyan);padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;}
+.submission-list{list-style:none;}
+.submission-list li{font-size:13px;color:var(--gray-light);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);padding-left:16px;position:relative;line-height:1.7;}
+.submission-list li::before{content:'▸';position:absolute;left:0;color:var(--purple-light);font-size:10px;top:11px;}
+.submission-list li:last-child{border-bottom:none;}
+.submission-list li em{display:block;font-size:11px;color:var(--gray);font-style:normal;margin-top:3px;}
+.cat-rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;}
+.cat-rule-card{background:var(--dark-3);border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.06);}
+.cat-rule-header{padding:14px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.06);}
+.cat-rule-header span{font-weight:700;font-size:14px;}
+.cat-rule-body{padding:16px 18px;}
+.cat-rule-body ul{list-style:none;}
+.cat-rule-body li{font-size:12px;color:var(--gray-light);padding:6px 0;padding-left:14px;position:relative;line-height:1.7;border-bottom:1px solid rgba(255,255,255,.04);}
+.cat-rule-body li:last-child{border-bottom:none;}
+.cat-rule-body li::before{content:'→';position:absolute;left:0;font-size:10px;color:var(--cyan);}
+.cat-rule-body li strong{color:var(--white);}
+.cat-rule-body li em{display:block;font-size:11px;color:var(--gray);font-style:normal;margin-top:2px;}
+
+/* ── TIMELINE ── */
+.timeline-section{background:var(--dark-2);border-top:1px solid rgba(123,79,216,.1);}
+.countdown-block{background:var(--grad-main);border-radius:16px;padding:44px;text-align:center;margin-bottom:80px;}
+.countdown-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(18,18,22,.7);margin-bottom:12px;display:block;}
+.countdown-title{font-size:19px;font-weight:700;color:var(--dark);margin-bottom:30px;}
+.countdown-digits{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;}
+.countdown-unit{text-align:center;}
+.countdown-num{font-family:'Roboto',sans-serif;font-size:clamp(42px,6.5vw,66px);font-weight:700;color:var(--dark);line-height:1;display:block;background:rgba(255,255,255,.2);border-radius:8px;padding:10px 16px;min-width:80px;}
+.countdown-unit-label{font-size:10px;color:rgba(18,18,22,.6);letter-spacing:.08em;margin-top:7px;display:block;}
+.timeline-list{display:flex;flex-direction:column;}
+.timeline-item{display:grid;grid-template-columns:175px 34px 1fr;align-items:start;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.timeline-item:last-child{border-bottom:none;}
+.timeline-date{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--cyan);padding-top:3px;padding-right:16px;}
+.timeline-dot-col{display:flex;flex-direction:column;align-items:center;}
+.timeline-dot{width:12px;height:12px;border-radius:50%;background:var(--cyan);border:2px solid var(--dark-2);box-shadow:0 0 8px var(--cyan);flex-shrink:0;margin-top:4px;}
+.timeline-dot.purple{background:var(--purple-light);box-shadow:0 0 8px var(--purple-light);}
+.timeline-dot.pink{background:var(--pink);box-shadow:0 0 8px var(--pink);}
+.timeline-dot.gold{background:var(--gold);box-shadow:0 0 8px var(--gold);}
+.timeline-line{width:1px;flex:1;background:rgba(79,216,245,.1);margin-top:4px;min-height:32px;}
+.timeline-content{padding-left:18px;}
+.timeline-content strong{font-weight:600;font-size:14px;color:var(--white);display:block;margin-bottom:3px;}
+.timeline-content p{font-size:12px;color:var(--gray-mid);line-height:1.6;}
+
+/* ── WORKSHOPS ── */
+.workshops-section{background:var(--dark);}
+.workshops-label{font-size:10px;color:var(--gray-mid);letter-spacing:.08em;margin-bottom:18px;display:block;text-transform:uppercase;border-left:2px solid var(--cyan);padding-left:12px;}
+.workshop-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:44px;}
+.workshop-card{background:var(--dark-3);border:1px solid rgba(255,255,255,.06);border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s;}
+.workshop-card:hover{border-color:rgba(79,216,245,.3);transform:translateY(-2px);}
+.workshop-thumb{background:linear-gradient(135deg,#1A1A2E,#16213E);height:84px;display:flex;align-items:center;justify-content:center;font-size:26px;}
+.workshop-info{padding:12px;}
+.workshop-title{font-size:11px;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:5px;}
+.workshop-meta{font-size:9px;color:var(--gray);line-height:1.5;}
+.workshop-date{font-size:10px;color:var(--cyan);margin-top:5px;}
+
+/* ── INSPIRATION ── */
+.project-row{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(79,216,245,.3) transparent;}
+.project-row::-webkit-scrollbar{height:4px;}
+.project-row::-webkit-scrollbar-thumb{background:rgba(79,216,245,.3);border-radius:2px;}
+.pcard{flex:0 0 220px;scroll-snap-align:start;background:var(--dark-3);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:transform .2s,border-color .2s;text-decoration:none;display:block;}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(79,216,245,.35);}
+.pcard-thumb{width:100%;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:32px;}
+.pcard-body{padding:12px 14px 14px;}
+.pcard-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--gold);background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.25);border-radius:100px;padding:2px 8px;margin-bottom:7px;}
+.pcard-name{font-size:13px;font-weight:600;color:var(--white);line-height:1.4;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pcard-link{font-size:10px;font-weight:600;color:var(--v-blue);letter-spacing:.04em;text-decoration:none;}
+
+/* ── FINAL CTA ── */
+.final-cta{background:var(--dark-2);border-top:1px solid rgba(79,216,245,.1);}
+.final-cta-inner{max-width:1200px;margin:0 auto;padding:100px 40px;text-align:center;}
+.final-cta-title{font-size:clamp(34px,5vw,62px);font-weight:700;line-height:1.2;letter-spacing:-.01em;margin-bottom:20px;}
+.final-cta-sub{font-size:18px;color:var(--gray-mid);margin-bottom:48px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.8;}
+
+
+/* ── STATS BAR ── */
+.stats-bar{background:var(--dark-3);border-bottom:1px solid rgba(79,216,245,.1);}
+.stats-bar-inner{max-width:1200px;margin:0 auto;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:center;gap:0;}
+.sbar-pill{display:flex;align-items:center;gap:10px;padding:0 28px;}
+.sbar-num{font-family:'Roboto',sans-serif;font-size:15px;font-weight:700;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap;}
+.sbar-label{font-size:11px;color:var(--gray-mid);letter-spacing:.06em;white-space:nowrap;}
+.sbar-divider{width:1px;height:24px;background:rgba(255,255,255,.1);flex-shrink:0;}
+.sbar-cta{padding:9px 24px !important;font-size:12px !important;margin-left:20px;}
+@media(max-width:700px){.stats-bar-inner{flex-wrap:wrap;height:auto;padding:12px 20px;gap:12px;justify-content:center;}.sbar-divider{display:none;}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){.cat-grid{grid-template-columns:repeat(2,1fr);}.judging-grid{grid-template-columns:repeat(2,1fr);}.special-awards{grid-template-columns:repeat(2,1fr);}.workshop-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:900px){.intro-grid,.rules-grid,.cat-rules-grid{grid-template-columns:1fr;}.steps-grid{grid-template-columns:repeat(2,1fr);}.cat-grid,.judging-grid{grid-template-columns:1fr;}.nav-links{display:none;}.timeline-item{grid-template-columns:130px 26px 1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav class="sticky-nav">
+  <span class="nav-logo">VIVERSE · Hackathon III</span>
+  <ul class="nav-links">
+    <li><a href="#intro">關於</a></li>
+    <li><a href="#how">參賽方式</a></li>
+    <li><a href="#categories">競賽類別</a></li>
+    <li><a href="#prizes">獎項</a></li>
+    <li><a href="#rules">規則</a></li>
+    <li><a href="#dates">重要日期</a></li>
+    <li><a href="#workshops">工作坊</a></li>
+    <li><a href="#inspiration">作品靈感</a></li>
+    <li><a href="#support">資源</a></li>
+    <li><a href="#" class="nav-cta">立即報名</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="scanline"></div>
+  </div>
+  <span class="hero-eyebrow">HTC VIVERSE · 全球員工創作競賽</span>
+  <a href="#" class="lang-link">English Version →</a>
+</section>
+
+<!-- ══ STATS BAR ══ -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="sbar-pill"><span class="sbar-num">NTD$960K</span><span class="sbar-label">獎金總額</span></div>
+    <div class="sbar-divider"></div>
+    <div class="sbar-pill"><span class="sbar-num">4</span><span class="sbar-label">競賽類別</span></div>
+    <div class="sbar-divider"></div>
+    <div class="sbar-pill"><span class="sbar-num">24</span><span class="sbar-label">獎項名額</span></div>
+    <div class="sbar-divider"></div>
+    <div class="sbar-pill"><span class="sbar-num">6月15日</span><span class="sbar-label">正式開跑</span></div>
+    <div class="sbar-divider"></div>
+    <a href="#" class="btn-primary sbar-cta">立即報名 →</a>
+  </div>
+</div>
+
+<!-- ══ INTRO ══ -->
+<section class="intro-section" id="intro">
+  <div class="section-inner">
+    <div class="intro-grid">
+      <div>
+        <span class="section-eyebrow">// Hackathon III 全新亮點</span>
+        <h2 class="section-title">歡迎來到<br><span class="accent">第三屆黑客松</span></h2>
+        <p class="section-lead">組建你的夢幻團隊，集思廣益，一起打造令人驚豔的作品。贏取高額獎金、特別獎項，以及全公司的肯定與榮耀！</p>
+        <p class="section-lead" style="margin-top:16px;font-size:15px;color:var(--gray-mid);">第三屆黑客松不只是 PlayCanvas 或 VIVERSE Studio 的競技場——我們引入更多 AI 工具與創作資源，大幅降低參賽門檻，讓每個有想法的人都能輕鬆上手。無論你使用哪款引擎或工具，都可以直接上傳並展示作品。傳統遊戲引擎依然歡迎——但這次舞台屬於那些懂得善用 AI、聰明創作的你。</p>
+</div>
+      <div class="terminal-card">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span>
+          <span class="terminal-title">viverse-hackathon-iii ~ build</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">→ </span><span class="t-cmd">描述你的作品構想</span></div>
+          <div style="margin-top:8px"><span class="t-output">"一個奇幻藝廊，</span></div>
+          <div><span class="t-output">&nbsp;訪客觸發生成藝術裝置"</span></div>
+          <div style="margin-top:12px"><span class="t-prompt">→ </span><span class="t-cmd">選擇創作工具</span></div>
+          <div style="margin-top:6px"><span class="t-comment"># Cursor、Claude、OpenBrush、</span></div>
+          <div><span class="t-comment"># VIVE Morph、Unity MCP...</span></div>
+          <div style="margin-top:12px"><span class="t-prompt">→ </span><span class="t-cmd">發布至 VIVERSE</span></div>
+          <div style="margin-top:8px"><span class="t-success">✓ 作品發布成功</span></div>
+          <div style="margin-top:8px"><span class="t-success">✓ Hackathon III 報名完成</span></div>
+          <div style="margin-top:12px"><span class="t-prompt">→ </span><span class="t-cmd">等待結果公布</span></div>
+          <div style="margin-top:8px"><span class="t-output">得獎公告：2026年10月</span><span class="t-cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ HOW TO ENTER ══ -->
+<section class="steps-section" id="how">
+  <div class="section-inner">
+    <span class="section-eyebrow">// 五個簡單步驟</span>
+    <h2 class="section-title">如何<span class="accent">參賽</span></h2>
+    <p style="color:var(--gray-mid);font-size:13px;margin-bottom:0;">＊ 報名連結與投稿連結將於活動開始前提供。</p>
+    <div class="steps-grid">
+      <div class="step-card"><span class="step-num">01</span><span class="step-icon">🌐</span><div class="step-title">加入 VIVERSE</div><p class="step-desc">建立你的帳號，探索其他創作者在 VIVERSE 上的精彩作品。</p><span class="step-connector">›</span></div>
+      <div class="step-card"><span class="step-num">02</span><span class="step-icon">👥</span><div class="step-title">登記報名</div><p class="step-desc">單獨參賽或組隊（最多3人）。選擇參賽類別，投稿前仍可調整。</p><span class="step-connector">›</span></div>
+      <div class="step-card"><span class="step-num">03</span><span class="step-icon">⚡</span><div class="step-title">開始創作</div><p class="step-desc">用 AI Vibe Coding、拍攝、OpenBrush 或任何工具——你的創意，你的規則。</p><span class="step-connector">›</span></div>
+      <div class="step-card"><span class="step-num">04</span><span class="step-icon">🚀</span><div class="step-title">發布與投稿</div><p class="step-desc">將作品發布至 VIVERSE，再透過官方投稿連結完成報名。</p><span class="step-connector">›</span></div>
+      <div class="step-card"><span class="step-num">05</span><span class="step-icon">🏆</span><div class="step-title">集結人氣</div><p class="step-desc">邀請同事、朋友和家人來按讚！「人氣王獎」由大家共同決定。</p></div>
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="#" class="btn-primary">立即組隊報名 →</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ CATEGORIES ══ -->
+<section class="categories-section" id="categories">
+  <div class="section-inner">
+    <div class="categories-header">
+      <span class="section-eyebrow">// 競賽類別</span>
+      <h2 class="section-title">四大賽道，<span class="accent-purple">無限創意。</span></h2>
+      <p class="section-lead">各類別分開評審。每個獎項由一支隊伍奪得——共有 24 個獎項等你拿！</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🎮</span>
+          <div class="cat-name cyan">遊戲體驗</div>
+          <div class="cat-core cyan">CORE：趣味性 + 可玩性</div>
+          <p class="cat-desc">以遊戲玩法為核心的作品——任務關卡、解謎、競技對戰、歡樂互動，一切皆可能。</p>
+        </div>
+        <div class="cat-card-body">
+          <span class="cat-examples-label">作品範例</span>
+          <ul class="cat-examples">
+            <li>任務解謎類遊戲</li><li>音樂節奏遊戲</li><li>橫向冒險闖關</li>
+            <li>模擬經營類遊戲</li><li>競技對戰場</li><li>多人合作任務</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🎨</span>
+          <div class="cat-name purple">沉浸式 3D 藝術</div>
+          <div class="cat-core purple">CORE：沉浸感 + 藝術表達</div>
+          <p class="cat-desc">以藝術與設計為核心——打造讓人身臨其境的空間體驗，結合互動元素展現創作能量。</p>
+        </div>
+        <div class="cat-card-body">
+          <span class="cat-examples-label">作品範例</span>
+          <ul class="cat-examples">
+            <li>互動藝術裝置</li><li>虛擬美術館與文化導覽</li><li>OpenBrush 繪製的空間</li>
+            <li>風格化場景創作</li><li>沉浸式音樂表演空間</li><li>3D 視覺藝術體驗</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🤖</span>
+          <div class="cat-name pink">AI 代理人與互動</div>
+          <div class="cat-core pink">CORE：問題解決 + 互動 + 任務完成</div>
+          <p class="cat-desc">以 AI 代理人為核心的作品——協助解決問題、引導用戶，創造有意義的互動體驗。</p>
+          <span class="cat-badge">⚠ 特殊規則適用</span>
+        </div>
+        <div class="cat-card-body">
+          <span class="cat-examples-label">作品範例</span>
+          <ul class="cat-examples">
+            <li>AI 引導互動體驗</li><li>代理人驅動的任務完成</li><li>對話式 AI 夥伴</li>
+            <li>智慧 NPC 驅動敘事</li><li>AI 驅動的學習體驗</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🎬</span>
+          <div class="cat-name gold">短劇創作</div>
+          <div class="cat-core gold">CORE：故事敘述 + 觀眾共鳴</div>
+          <p class="cat-desc">以 AI 製作的短影音系列——豐富的角色、扣人心弦的故事，幾分鐘內抓住觀眾目光。</p>
+          <span class="cat-badge">⚠ 特殊規則適用</span>
+        </div>
+        <div class="cat-card-body">
+          <span class="cat-examples-label">作品範例</span>
+          <ul class="cat-examples">
+            <li>AI 生成分集短劇</li><li>豎屏迷你劇（9:16）</li><li>人物驅動短篇故事</li>
+            <li>喜劇或情感短片</li><li>世界觀建構敘事系列</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Special Awards -->
+    <div style="margin-top:56px;">
+      <span class="section-eyebrow" style="text-align:center;display:block;">// 特別獎項</span>
+      <h3 style="font-size:clamp(24px,3vw,36px);font-weight:700;text-align:center;margin-bottom:10px;">特別 <span style="background:var(--grad-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">獎項</span> 🏆</h3>
+      <p style="text-align:center;font-size:13px;color:var(--gray-mid);margin-bottom:32px;">每項獎金 NTDNTD$960,000 &nbsp;·&nbsp; 評審從各類別決選 3 組入圍隊伍</p>
+      <div class="special-awards">
+        <div class="special-card" style="border-color:rgba(61,214,140,.25);"><span class="special-icon">❤️</span><div class="special-name" style="color:#3DD68C;">人氣王獎</div><div class="special-prize">NTDNTD$960,000</div><div class="special-desc">投票期間獲得最高按讚數加追蹤人數的作品。不限入圍名單，所有作品均可參與。</div></div>
+        <div class="special-card" style="border-color:rgba(245,200,66,.25);"><span class="special-icon">🎬</span><div class="special-name" style="color:#F5C842;">最佳預告片獎</div><div class="special-prize">NTDNTD$960,000</div><div class="special-desc">最能有效吸引眼球、激發觀看興趣的預告片。</div></div>
+        <div class="special-card" style="border-color:rgba(245,124,50,.25);"><span class="special-icon">💡</span><div class="special-name" style="color:#F57C32;">最佳創新獎</div><div class="special-prize">NTDNTD$960,000</div><div class="special-desc">概念最具突破性、執行最令人眼睛一亮的作品。</div></div>
+        <div class="special-card" style="border-color:rgba(0,157,231,.25);"><span class="special-icon">🤖</span><div class="special-name" style="color:#009DE7;">最佳 AI 整合獎</div><div class="special-prize">NTDNTD$960,000</div><div class="special-desc">AI 工具運用最具創意、成效最顯著的作品。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ JUDGING ══ -->
+<section class="judging-section">
+  <div class="section-inner">
+    <span class="section-eyebrow">// 評審標準</span>
+    <h2 class="section-title">評審<span class="accent">標準</span></h2>
+    <p class="section-lead" style="margin-bottom:0">各類別皆有獨立的評分比重。依據自身強項進行創作吧！</p>
+    <div class="judging-grid">
+      <div>
+        <div class="judging-col-title cyan">🎮 遊戲體驗</div>
+        <div class="criteria-item"><div class="criteria-label"><span>遊戲機制與趣味性</span><span class="criteria-pct">30%</span></div><div class="criteria-bar"><div class="criteria-fill fill-cyan" style="width:30%"></div></div><div class="criteria-sub">遊戲的趣味性與獨特性</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>遊戲體驗與操控性</span><span class="criteria-pct">25%</span></div><div class="criteria-bar"><div class="criteria-fill fill-cyan" style="width:25%"></div></div><div class="criteria-sub">學習曲線與操控流暢度</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>互動性與參與感</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-cyan" style="width:15%"></div></div><div class="criteria-sub">互動程度，包含單人或多人遊戲體驗</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>內容與關卡設計</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-cyan" style="width:15%"></div></div><div class="criteria-sub">內容多樣性、進程設計與重玩價值</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>使用者體驗與完整度</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-cyan" style="width:15%"></div></div><div class="criteria-sub">易用性、流暢度、跨裝置支援與整體完整性</div></div>
+      </div>
+      <div>
+        <div class="judging-col-title purple">🎨 沉浸式 3D 藝術</div>
+        <div class="criteria-item"><div class="criteria-label"><span>藝術表達與創意性</span><span class="criteria-pct">30%</span></div><div class="criteria-bar"><div class="criteria-fill fill-purple" style="width:30%"></div></div><div class="criteria-sub">視覺品質、風格一致性與令人印象深刻的程度</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>沉浸感與空間體驗</span><span class="criteria-pct">25%</span></div><div class="criteria-bar"><div class="criteria-fill fill-purple" style="width:25%"></div></div><div class="criteria-sub">氛圍營造與使用者沉浸感</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>互動設計</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-purple" style="width:15%"></div></div><div class="criteria-sub">可探索與互動的元素</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>視覺呈現與製作水準</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-purple" style="width:15%"></div></div><div class="criteria-sub">3D 模型、燈光及細節呈現</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>使用者體驗與完整度</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-purple" style="width:15%"></div></div><div class="criteria-sub">易用性、流暢度、跨裝置支援與整體完整性</div></div>
+      </div>
+      <div>
+        <div class="judging-col-title pink">🤖 AI 代理人與互動</div>
+        <div class="criteria-item"><div class="criteria-label"><span>問題解決與互動價值</span><span class="criteria-pct">30%</span></div><div class="criteria-bar"><div class="criteria-fill fill-pink" style="width:30%"></div></div><div class="criteria-sub">解決使用者需求、提升體驗或創造有意義互動的能力</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>代理人工作流程設計</span><span class="criteria-pct">25%</span></div><div class="criteria-bar"><div class="criteria-fill fill-pink" style="width:25%"></div></div><div class="criteria-sub">理解目標、規劃行動、引導使用者並適切回應的能力</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>AI 效能與準確性</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-pink" style="width:15%"></div></div><div class="criteria-sub">AI 提升效率、內容品質、互動性或整體體驗的成效</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>互動品質與 AI 亮點</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-pink" style="width:15%"></div></div><div class="criteria-sub">自然的互動、合理的回應與獨特的 AI 驅動體驗</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>使用者體驗與完整度</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-pink" style="width:15%"></div></div><div class="criteria-sub">易用性、流暢度、跨裝置支援與整體完整性</div></div>
+      </div>
+      <div>
+        <div class="judging-col-title gold">🎬 短劇創作</div>
+        <div class="criteria-item"><div class="criteria-label"><span>故事敘述與觀眾吸引力</span><span class="criteria-pct">30%</span></div><div class="criteria-bar"><div class="criteria-fill fill-gold" style="width:30%"></div></div><div class="criteria-sub">故事連貫性、觀眾參與度與敘事張力</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>創意性與角色發展</span><span class="criteria-pct">25%</span></div><div class="criteria-bar"><div class="criteria-fill fill-gold" style="width:25%"></div></div><div class="criteria-sub">角色的辨識度與故事創意性</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>觀眾共鳴與情感連結</span><span class="criteria-pct">20%</span></div><div class="criteria-bar"><div class="criteria-fill fill-gold" style="width:20%"></div></div><div class="criteria-sub">吸引觀眾並引發情感共鳴的能力</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>影片品質與視覺呈現</span><span class="criteria-pct">10%</span></div><div class="criteria-bar"><div class="criteria-fill fill-gold" style="width:10%"></div></div><div class="criteria-sub">畫面、音效、剪輯、節奏與整體呈現品質</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>使用者體驗與完整度</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-gold" style="width:15%"></div></div><div class="criteria-sub">易用性、流暢度、跨裝置支援與整體完整性</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ PRIZES ══ -->
+<section class="prizes-section" id="prizes">
+  <div class="section-inner">
+    <div class="prizes-header">
+      <span class="section-eyebrow">// 獎項說明</span>
+      <h2 class="section-title">勇奪<span class="accent">大獎</span></h2>
+      <div class="prize-total">NTD$960,000</div>
+      <div class="prize-total-label" style="display:block;margin-bottom:48px;">獎金總額 &nbsp;·&nbsp; 主要獎金 NTD$840,000 + 特別獎項 NTD$120,000</div>
+      <div class="prizes-table">
+        <div class="pt-header col-cat">名次</div>
+        <div class="pt-header cyan">🎮 遊戲體驗</div>
+        <div class="pt-header purple">🎨 3D 藝術</div>
+        <div class="pt-header pink">🤖 AI 代理人</div>
+        <div class="pt-header gold">🎬 短劇創作</div>
+        <div class="pt-row-label"><span class="medal">🥇</span><span class="place">第一名</span></div>
+        <div class="pt-cell top">NTD$80,000</div><div class="pt-cell top">NTD$80,000</div><div class="pt-cell top">NTD$80,000</div><div class="pt-cell top">NTD$80,000</div>
+        <div class="pt-row-label"><span class="medal">🥈</span><span class="place">第二名</span></div>
+        <div class="pt-cell">NTD$60,000</div><div class="pt-cell">NTD$60,000</div><div class="pt-cell">NTD$60,000</div><div class="pt-cell">NTD$60,000</div>
+        <div class="pt-row-label"><span class="medal">🥉</span><span class="place">第三名</span></div>
+        <div class="pt-cell">NTD$40,000</div><div class="pt-cell">NTD$40,000</div><div class="pt-cell">NTD$40,000</div><div class="pt-cell">NTD$40,000</div>
+        <div class="pt-row-label"><span class="medal">🏅</span><span class="place">第四名</span></div>
+        <div class="pt-cell">NTD$20,000</div><div class="pt-cell">NTD$20,000</div><div class="pt-cell">NTD$20,000</div><div class="pt-cell">NTD$20,000</div>
+        <div class="pt-row-label"><span class="medal">🎖️</span><span class="place">第五名</span></div>
+        <div class="pt-cell">NTD$10,000</div><div class="pt-cell">NTD$10,000</div><div class="pt-cell">NTD$10,000</div><div class="pt-cell">NTD$10,000</div>
+      </div>
+      <p style="font-size:12px;color:var(--gray-mid);text-align:center;">每個獎項由一支隊伍獲得。特別獎項各 NTDNTD$960,000（人氣王獎、最佳預告片獎、最佳創新獎、最佳 AI 整合獎）</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ RULES ══ -->
+<section class="rules-section" id="rules">
+  <div class="section-inner">
+    <span class="section-eyebrow">// 競賽規則</span>
+    <h2 class="section-title">參賽<span class="accent">規則</span></h2>
+    <div class="rules-grid">
+      <div>
+        <div class="rules-block-title">📋 參賽資格</div>
+        <div class="rule-item"><span class="rule-num">01</span><p class="rule-text">員工可<strong>個人或組隊（最多3人）</strong>參賽。</p></div>
+        <div class="rule-item"><span class="rule-num">02</span><p class="rule-text">每支隊伍可<strong>投稿多件作品</strong>。</p></div>
+        <div class="rule-item"><span class="rule-num">03</span><p class="rule-text">每位員工<strong>僅能加入一支隊伍</strong>。</p></div>
+        <div class="rule-item"><span class="rule-num">04</span><p class="rule-text">正式報名後，<strong>隊伍成員不得更動</strong>。</p></div>
+        <div class="rule-item"><span class="rule-num">05</span><p class="rule-text">可投稿<strong>全新作品或歷屆作品的進化版本</strong>——改良項目須清楚說明。</p></div>
+        <div class="rule-item"><span class="rule-num">06</span><p class="rule-text"><strong>本屆不接受以 Web Builder 製作的作品。</strong>鼓勵使用 AI 創作工具及其他支援的開發工具。<span class="rule-new">新規定</span></p></div>
+        <div class="rule-item"><span class="rule-num">07</span><p class="rule-text">所有投稿須遵守官方<a href="#" style="color:var(--cyan)">活動條款與細則</a>。<em style="color:var(--gray);font-size:11px">（即將更新）</em></p></div>
+        <div style="margin-top:32px;">
+          <div class="rules-block-title" style="font-size:14px;color:var(--gray-mid);">📌 補充說明</div>
+          <ul class="submission-list">
+            <li>報名成功後，你將收到包含隊伍 ID 的通知信。</li>
+            <li>投稿時請填寫投稿表單，並附上隊伍 ID 與作品連結。</li>
+            <li>如需投稿多件作品，請以相同隊伍 ID 分別填寫投稿表單。</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="rules-block-title" style="color:var(--purple-light)">📦 投稿必備資料</div>
+        <ul class="submission-list">
+          <li>隊伍 ID / 隊伍名稱</li>
+          <li>各成員的角色與負責項目</li>
+          <li>作品標題 <em>強烈建議使用英文標題，提升全球能見度</em></li>
+          <li>設計概念說明</li>
+          <li>作品連結 / 個人頁面連結</li>
+          <li>參賽類別</li>
+          <li>若作品支援跨裝置，請附上在 PC、iOS、Android 及 VR 上的截圖或短片 <em>請將所有材料整合為單一檔案——此項可能影響最終評分</em></li>
+          <li>列出製作過程中使用的所有 AI 工具或方法 <em>例如：圖像、文字、語音、行為等生成式 AI——將對應「最佳 AI 整合獎」評選</em></li>
+          <li>作品說明文件：關卡數量、任務目標、進度/解鎖方式</li>
+          <li>若為歷屆作品的進化版，請附上說明改良內容的文件 <em>例如：PPT、Word、影片</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:60px;">
+      <span class="section-eyebrow">// 各類別特殊規則</span>
+      <h3 style="font-size:26px;font-weight:700;margin-bottom:8px;">各類別<span style="background:var(--grad-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">特別規定</span></h3>
+      <p style="color:var(--gray-mid);font-size:13px;margin-bottom:28px;">以下兩個類別除一般規則外，另有特別規定。</p>
+      <div class="cat-rules-grid">
+        <div class="cat-rule-card">
+          <div class="cat-rule-header" style="background:rgba(225,84,127,.06);border-bottom-color:rgba(225,84,127,.15)">
+            <span style="font-size:18px">🤖</span><span style="color:#E1547F">AI 代理人與互動</span>
+          </div>
+          <div class="cat-rule-body"><ul>
+            <li>作品<strong>必須使用 AI Token</strong>，並將 AI 代理人整合至體驗設計或互動設計中。</li>
+            <li>隊伍可透過 VIVERSE Token Gateway 計畫<strong>申請 AI Token 支援</strong>。<em>申請截止：6月22日 23:59（台灣時間）· 結果公布：6月30日 23:59（台灣時間）</em></li>
+          </ul></div>
+        </div>
+        <div class="cat-rule-card">
+          <div class="cat-rule-header" style="background:rgba(245,200,66,.06);border-bottom-color:rgba(245,200,66,.15)">
+            <span style="font-size:18px">🎬</span><span style="color:#F5C842">短劇創作</span>
+          </div>
+          <div class="cat-rule-body"><ul>
+            <li>投稿內容須包含<strong>至少 6 支影片</strong>，每支影片長度<strong>至少 2 分鐘</strong>。</li>
+            <li>所有影片須以<strong>豎屏（9:16）格式</strong>製作。</li>
+            <li>製作過程中<strong>必須使用 AI 工具</strong>，但最終成品無需完全由 AI 生成。</li>
+            <li><strong>劇情大綱須於 8月1日 23:59（台灣時間）前提交。</strong><em>逾期未交可能影響評審資格。</em></li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ TIMELINE ══ -->
+<section class="timeline-section" id="dates">
+  <div class="section-inner">
+    <span class="section-eyebrow">// 重要日期</span>
+    <h2 class="section-title" style="margin-bottom:60px">關鍵<span class="accent">時程</span></h2>
+    <div class="countdown-block">
+      <span class="countdown-label">// 投稿截止倒數</span>
+      <div class="countdown-title">作品投稿截止 — 2026年8月21日 23:59（太平洋時間）</div>
+      <div class="countdown-digits">
+        <div class="countdown-unit"><span class="countdown-num" id="cd-days">00</span><span class="countdown-unit-label">天</span></div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-unit-label">時</span></div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-unit-label">分</span></div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-unit-label">秒</span></div>
+      </div>
+    </div>
+    <div class="timeline-list">
+      <div class="timeline-item"><div class="timeline-date">6月15日</div><div class="timeline-dot-col"><div class="timeline-dot"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🚀 活動啟動——公告信發出、活動頁面上線</strong><p>公告信由 Cher 辦公室發出，Hackathon III 活動頁面正式在 myHTC 上線。</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">6月15–26日</div><div class="timeline-dot-col"><div class="timeline-dot"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>✍️ 報名開放</strong><p>共10個工作天。請透過公告信中的連結完成報名。</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">6月22–26日</div><div class="timeline-dot-col"><div class="timeline-dot"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🎓 線上工作坊——共5場（中英文）</strong><p>每日舉辦。英文場次：上午10:00（PST）· 中文場次：下午4:00（UTC+8）</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">8月1日</div><div class="timeline-dot-col"><div class="timeline-dot gold"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🎬 短劇劇情大綱截止</strong><p>短劇類參賽者須於台灣時間 23:59 前提交劇情大綱，逾期可能影響評審資格。</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">6月29日–8月21日</div><div class="timeline-dot-col"><div class="timeline-dot purple"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🌍 作品投稿開放</strong><p>共40個工作天。截止時間：8月21日 23:59（PST）。</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">6月29日–10月15日</div><div class="timeline-dot-col"><div class="timeline-dot pink"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>❤️ 人氣王投票開放</strong><p>全球員工、朋友與家人均可參與投票，按讚數加追蹤人數最高者獲獎。</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">8月31日–9月11日</div><div class="timeline-dot-col"><div class="timeline-dot purple"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>⚖️ 第一輪評審</strong><p>評審進行10個工作天，加上3–5天彙整。</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">9月18日</div><div class="timeline-dot-col"><div class="timeline-dot pink"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>📣 第一輪入圍名單公布</strong><p>入圍隊伍將收到通知，申訴窗口同日開放。</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">9月18–24日</div><div class="timeline-dot-col"><div class="timeline-dot pink"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>📝 申訴受理期間</strong><p>5天申訴窗口（台灣時區）。</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">9月29日–10月15日</div><div class="timeline-dot-col"><div class="timeline-dot purple"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🎤 第二輪評審（簡報發表）</strong><p>入圍隊伍向評審進行簡報，歷時10–12個工作天。</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">10月16–30日</div><div class="timeline-dot-col"><div class="timeline-dot pink"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🔍 最終審查與彙整</strong><p>評審彙整評分，確認最終結果。</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">2026年10月</div><div class="timeline-dot-col"><div class="timeline-dot gold"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🏆 得獎名單公布</strong><p>透過電子郵件及 myHTC 正式公布完整得獎名單。</p></div></div>
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="#" class="btn-primary">立即投稿作品 →</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ WORKSHOPS ══ -->
+<section class="workshops-section" id="workshops">
+  <div class="section-inner">
+    <span class="section-eyebrow">// 工作坊資源庫</span>
+    <h2 class="section-title" style="margin-bottom:16px">快速<span class="accent">升級</span></h2>
+    <p class="section-lead" style="margin-bottom:48px">5場精彩線上工作坊，6月22–26日限定！英文場次：PST 上午10:00–11:00 · 中文場次：UTC+8 下午4:00–5:00。涵蓋 AI 工具、VIVERSE SDK、AI 代理人、Token Gateway 及得獎作品分享。</p>
+
+    <span class="workshops-label">英文場次 — 上午 10:00–11:00（PST）</span>
+    <div class="workshop-grid">
+      <div class="workshop-card"><div class="workshop-thumb">🚀</div><div class="workshop-info"><div class="workshop-title">Hackathon III 概覽與 VIVERSE 新功能介紹</div><div class="workshop-meta">Michael Morran · 類別、評審標準、獎項、時程、SDK、OpenBrush</div><div class="workshop-date">6月22日（一）</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb">🤖</div><div class="workshop-info"><div class="workshop-title">使用 AI 工具打造沉浸體驗</div><div class="workshop-meta">David Katz · Cursor、Claude、Unity MCP · 範例作品分享</div><div class="workshop-date">6月23日（二）</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb">🧠</div><div class="workshop-info"><div class="workshop-title">VIVERSE AI 代理人整合實戰</div><div class="workshop-meta">Andranik Aslanyan · AI 代理人互動體驗 · Dungeon Master 示範</div><div class="workshop-date">6月24日（三）</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb">⚙️</div><div class="workshop-info"><div class="workshop-title">VIVERSE AI 服務與開發資源介紹</div><div class="workshop-meta">Kelvin Yung · Token Gateway · VIVE Morph AI 模板</div><div class="workshop-date">6月25日（四）</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb">🏆</div><div class="workshop-info"><div class="workshop-title">Hackathon II 得獎作品分享</div><div class="workshop-meta">Marc Moukarzel · Lanterns Heart 分享</div><div class="workshop-date">6月26日（五）</div></div></div>
+    </div>
+
+    <span class="workshops-label" style="border-color:var(--purple-light)">中文場次 — 下午 16:00–17:00（UTC+8）</span>
+    <div class="workshop-grid">
+      <div class="workshop-card"><div class="workshop-thumb" style="background:linear-gradient(135deg,#1A0A2E,#2E1A3E)">🚀</div><div class="workshop-info"><div class="workshop-title">Hackathon III 賽事介紹與 VIVERSE 亮點更新</div><div class="workshop-meta">Chelsea Chen、Roy Chiang</div><div class="workshop-date">6月22日（一）</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb" style="background:linear-gradient(135deg,#1A0A2E,#2E1A3E)">🤖</div><div class="workshop-info"><div class="workshop-title">AI 創作工具與內容開發實戰</div><div class="workshop-meta">Howie Chen、Ziyong Kok、Larry Lai</div><div class="workshop-date">6月23日（二）</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb" style="background:linear-gradient(135deg,#1A0A2E,#2E1A3E)">🧠</div><div class="workshop-info"><div class="workshop-title">VIVERSE AI Agent 整合實戰</div><div class="workshop-meta">Albert Chin、Tim Wen · Molecule Lab、RoundTable AI 示範</div><div class="workshop-date">6月24日（三）</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb" style="background:linear-gradient(135deg,#1A0A2E,#2E1A3E)">⚙️</div><div class="workshop-info"><div class="workshop-title">VIVERSE AI 服務與開發資源介紹</div><div class="workshop-meta">Young Yeh · Token Gateway · VIVE Morph</div><div class="workshop-date">6月25日（四）</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb" style="background:linear-gradient(135deg,#1A0A2E,#2E1A3E)">🏆</div><div class="workshop-info"><div class="workshop-title">Hackathon II 得獎作品分享</div><div class="workshop-meta">Joseph Lien、Lilian Huang、Daniel.S Chang · 光彩、梵谷、MeowLingo</div><div class="workshop-date">6月26日（五）</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ INSPIRATION ══ -->
+<section id="inspiration" style="background:var(--dark);border-top:1px solid rgba(79,216,245,.08);">
+  <div class="section-inner" style="padding-bottom:60px;">
+    <span class="section-eyebrow">// 激發創作靈感</span>
+    <h2 class="section-title" style="margin-bottom:8px;">看看有什麼<span class="accent">可能。</span></h2>
+    <p class="section-lead" style="margin-bottom:56px;">瀏覽歷屆入圍作品與 VIVERSE 精選好作，點擊任一卡片即可直接體驗。</p>
+
+    <div style="margin-bottom:48px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <h3 style="font-size:18px;font-weight:700;color:var(--white);display:flex;align-items:center;gap:10px;"><span style="background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🏆</span>歷屆入圍作品</h3>
+        <span style="font-size:11px;color:var(--gray-mid);letter-spacing:.06em;">Hackathon II · 2025</span>
+      </div>
+      <div class="project-row">
+        <a class="pcard" href="https://www.viverse.com/wTNoUxb" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">🎨</div><div class="pcard-body"><div class="pcard-badge">🥇 第一名 + 最佳創意</div><div class="pcard-name">Echo of Color</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/eQ9bFW9" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#0d1b2a,#1b263b)">🖼️</div><div class="pcard-body"><div class="pcard-badge">🥇 得獎作品</div><div class="pcard-name">Van Gogh — The Vanished Painting</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/mRx7iAa" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#1c0a2e,#2d0a4e)">🐻</div><div class="pcard-body"><div class="pcard-badge">🏅 入圍</div><div class="pcard-name">BearRun</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/HaNkraZ" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#0a2e1a,#0a4e2d)">🐱</div><div class="pcard-body"><div class="pcard-badge">🏅 入圍</div><div class="pcard-name">MeowLingo</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/HVDUqY4" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#2e1a0a,#4e2d0a)">🎮</div><div class="pcard-body"><div class="pcard-badge">🏅 入圍</div><div class="pcard-name">Hackout</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/8szKhXA" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#0a1a2e,#0a2d4e)">🤖</div><div class="pcard-body"><div class="pcard-badge">🏅 入圍</div><div class="pcard-name">MiGO!</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/NVjVCoA" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#2e0a1a,#4e0a2d)">⚔️</div><div class="pcard-body"><div class="pcard-badge">🏅 入圍</div><div class="pcard-name">Dungeon Master</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://worlds.viverse.com/htZDNiu" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#1a2e0a,#2d4e0a)">🏮</div><div class="pcard-body"><div class="pcard-badge">🏅 入圍</div><div class="pcard-name">Lanterns Heart</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+      </div>
+    </div>
+
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <h3 style="font-size:18px;font-weight:700;color:var(--white);display:flex;align-items:center;gap:10px;"><span style="color:var(--purple-light);">✨</span>延伸靈感推薦</h3>
+        <span style="font-size:11px;color:var(--gray-mid);letter-spacing:.06em;">VIVERSE 精選作品</span>
+      </div>
+      <div class="project-row">
+        <a class="pcard" href="https://www.viverse.com/wjk2q35" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">〰️</div><div class="pcard-body"><div class="pcard-name">Flow Line</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/YRrXVGj" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#0d1b2a,#1b263b)">🛝</div><div class="pcard-body"><div class="pcard-name">Creator Playground</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/NbuFNCa" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#1c0a2e,#2d0a4e)">🎤</div><div class="pcard-body"><div class="pcard-name">Big Daddy Kane</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/NT8vChy" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#0a2e1a,#0a4e2d)">⛳</div><div class="pcard-body"><div class="pcard-name">Alphaputt</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/eiDnBnp" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#2e1a0a,#4e2d0a)">🎵</div><div class="pcard-body"><div class="pcard-name">VIVERSE Idol Concert</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/bfT7CGY" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#0a1a2e,#0a2d4e)">🌀</div><div class="pcard-body"><div class="pcard-name">Vortex 9</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/KG6XZmH" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#2e0a1a,#4e0a2d)">🎨</div><div class="pcard-body"><div class="pcard-name">The Art Collector</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+        <a class="pcard" href="https://www.viverse.com/j2dLHNf" target="_blank"><div class="pcard-thumb" style="background:linear-gradient(135deg,#1a2e0a,#2d4e0a)">🟦</div><div class="pcard-body"><div class="pcard-name">Bloxd.io</div><div class="pcard-link">在 VIVERSE 中體驗 ↗</div></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ 支援與資源 ══ -->
+<section id="support" style="background:var(--dark);border-top:1px solid rgba(79,216,245,.08);">
+  <div class="section-inner">
+    <span class="section-eyebrow">// 支援與資源</span>
+    <h2 class="section-title">需要<span class="accent">幫助？</span></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px;">
+      <div>
+        <h3 style="font-family:'Noto Sans TC','Roboto',sans-serif;font-size:16px;font-weight:700;color:var(--cyan);margin-bottom:20px;">📚 資源</h3>
+        <ul class="submission-list">
+          <li><a href="https://create.viverse.com/9iBsmd4" target="_blank" style="color:var(--cyan)">作品分享範例 ↗</a></li>
+          <li><a href="https://docs.viverse.com/" target="_blank" style="color:var(--cyan)">創作工具介紹 ↗</a></li>
+          <li><a href="https://developer.playcanvas.com/user-manual/editor/" target="_blank" style="color:var(--cyan)">PlayCanvas 使用手冊 ↗</a></li>
+          <li><a href="https://docs.viverse.com/publishing-with-your-viverse-account" target="_blank" style="color:var(--cyan)">使用 VIVERSE Studio 發布作品 ↗</a></li>
+          <li><a href="#" style="color:var(--cyan)">查看常見問題 ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-family:'Noto Sans TC','Roboto',sans-serif;font-size:16px;font-weight:700;color:var(--purple-light);margin-bottom:20px;">💬 線上支援</h3>
+        <ul class="submission-list">
+          <li>若你有與作品相關的具體問題，歡迎加入 Teams 聊天室，將有專人協助解答。</li>
+          <li><a href="https://teams.microsoft.com/l/channel/19:22c586316ccd4a6bad63c67d48d58084%40thread.tacv2/VIVERSE%20Hackathon_EN?groupId=7e43416e-145c-4f73-82ed-491dc93e509f&tenantId=afb5d3cf-2693-47e7-ade9-696a806ba95a" target="_blank" style="color:var(--cyan)">線上支援（英文 Teams 群組）↗</a></li>
+          <li><a href="https://teams.microsoft.com/l/channel/19:0e8c4764049f4e769a47439cacdefc1e%40thread.tacv2/VIVERSE%20Hackathon_CN?groupId=7e43416e-145c-4f73-82ed-491dc93e509f&tenantId=afb5d3cf-2693-47e7-ade9-696a806ba95a" target="_blank" style="color:var(--cyan)">線上支援（中文 Teams 群組）↗</a></li>
+          <li>聯絡信箱：<a href="mailto:hackathon@htc.com" style="color:var(--cyan)">hackathon@htc.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ 條款與指引 ══ -->
+<section id="terms" style="background:var(--dark-2);border-top:1px solid rgba(79,216,245,.08);">
+  <div class="section-inner">
+    <span class="section-eyebrow">// 條款與指引</span>
+    <h2 class="section-title">官方<span class="accent">指引</span></h2>
+    <div style="max-width:900px;">
+      <div style="margin-bottom:32px;">
+        <h3 style="font-family:'Noto Sans TC','Roboto',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);margin-bottom:12px;">1. 智慧財產權與內容所有權</h3>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">所有由員工為 VIVERSE Hackathon III 創作的內容（以下簡稱「內容」），其智慧財產權仍歸屬於該員工。員工需對其內容承擔全部責任。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">HTC 擁有一項永久的、全球性的、免權利金的、不可撤銷的、可再授權的許可，得將該內容用於推廣及教育目的，包括但不限於社群媒體、行銷活動與培訓教材，並可使用、修改、重製、散布、展示及創作衍生作品。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;">若內容被發現涉及任何智慧財產權侵害或違反適用法律，員工有義務進行修改。</p>
+      </div>
+      <div style="margin-bottom:32px;">
+        <h3 style="font-family:'Noto Sans TC','Roboto',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);margin-bottom:12px;">2. 機密資訊與核准資源</h3>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">員工不得在內容中使用或揭露任何「HTC 極機密資訊」及「HTC 機密資訊」。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;">員工須確保所有引用於內容中的第三方素材（如圖片、音樂或文字）均已取得合法授權，以避免侵犯著作權。</p>
+      </div>
+      <div style="margin-bottom:32px;">
+        <h3 style="font-family:'Noto Sans TC','Roboto',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);margin-bottom:12px;">3. 隱私與個人資料</h3>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">員工不得在內容中包含或分享任何個人資料（例如姓名、影像或聯絡方式）。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;">若員工未取得合法同意即將個人資料納入其內容，因而造成的任何隱私侵害，HTC 概不負責。</p>
+      </div>
+      <div style="margin-bottom:32px;">
+        <h3 style="font-family:'Noto Sans TC','Roboto',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);margin-bottom:12px;">4. VIVERSE 使用條款</h3>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;">所有內容必須遵循 <a href="https://www.viverse.com/terms-of-use" target="_blank" style="color:var(--cyan)">VIVERSE 使用條款 ↗</a>。</p>
+      </div>
+      <div style="margin-bottom:32px;">
+        <h3 style="font-family:'Noto Sans TC','Roboto',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);margin-bottom:12px;">5. HTC 資源</h3>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">除非事先獲得 HTC 核准，員工於 VIVERSE Hackathon III 所產生的任何費用將不予報銷。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">員工不得使用 HTC 資源進行未經授權的存取、測試或干擾 HTC 或第三方的系統、網路或資料。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">任何試圖濫用 HTC 資源進行未授權行為（包括滲透測試、資料擷取或系統操控）皆嚴格禁止。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;">員工不得使用公司電子郵件註冊或使用任何第三方服務或資源。</p>
+      </div>
+      <div>
+        <h3 style="font-family:'Noto Sans TC','Roboto',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);margin-bottom:12px;">6. 一般規定</h3>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">VIVERSE Hackathon III 鼓勵員工發揮創意，並獎勵創作出優勝內容的員工。參與或表現不會影響員工的工作績效考核。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">若 HTC 合理相信任何內容涉及非法活動、侵害智慧財產權或違反法律或公司政策，HTC 保留採取必要措施的權利，包括但不限於暫停、移除內容。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">任何被發現抄襲、侵害第三方權利或違反法律的內容，將會被移除，且不另行通知。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">參與 VIVERSE Hackathon III 即表示員工同意並遵守本指引。如有違反，可能導致失去參賽資格或 HTC 認為適當的其他處置。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">HTC 之承攬人員、派遣人員及其他非 HTC 雇傭之工作人員，無需參加，但歡迎並鼓勵自願參與。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;margin-bottom:8px;">領獎資格僅限於領獎當時為 HTC 在職員工，或與 HTC 保有有效承攬或派遣關係之人員。但 HTC 保留最終決定及發獎的權利。</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.9;">上述管控措施將由各事業單位/部門最高主管負責監督。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ FINAL CTA ══ -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <h2 class="final-cta-title">
+      你的作品。<br><span style="background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">現在就去打造它。</span>
+    </h2>
+    <p class="final-cta-sub">不需要任何先備經驗。只需要一個大膽的想法，加上讓它成真的工具。</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="#" class="btn-primary">立即報名 →</a>
+      <a href="#" class="btn-secondary">English Version</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const deadline = new Date('2026-08-21T23:59:00-07:00');
+function updateCountdown() {
+  const diff = deadline - new Date();
+  if (diff <= 0) {
+    ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent='00');
+    return;
+  }
+  const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),
+        m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+  document.getElementById('cd-days').textContent=String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent=String(s).padStart(2,'0');
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a:not(.nav-cta)');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(sec=>{if(window.scrollY>=sec.offsetTop-100)current=sec.id;});
+  navLinks.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+current?'var(--cyan)':'';});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIVERSE Hackathon III</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ── VIVERSE Brand Palette ── */
+  --v-blue:#009DE7;
+  --v-pink:#E1547F;
+  --v-navy:#2D479C;
+  --v-bg:#121216;
+  --v-popup:#1D1D24;
+
+  /* ── Neutrals (VIVERSE system) ── */
+  --n5:#F1F7FE;--n10:#E3EFFC;--n20:#D5E2F2;--n30:#B6C3D6;
+  --n40:#6E7C8E;--n50:#596677;--n60:#4B596C;--n70:#364356;
+  --n80:#2A3649;--n90:#212A39;--n95:#131B26;
+
+  /* ── Complementary palette ── */
+  --c-green:#3DD68C;
+  --c-green-dark:#1A9E5C;
+  --c-teal:#00C2CB;
+  --c-purple:#7C5CBF;
+  --c-purple-light:#A98EE0;
+  --c-yellow:#F5C842;
+  --c-orange:#F57C32;
+  --c-red:#E8524A;
+
+  /* ── Semantic aliases ── */
+  --cyan:var(--v-blue);
+  --blue:var(--v-navy);
+  --pink:var(--v-pink);
+  --purple:var(--c-purple);
+  --purple-light:var(--c-purple-light);
+  --gold:var(--c-yellow);
+  --green:var(--c-green);
+  --orange:var(--c-orange);
+  --red:var(--c-red);
+
+  /* ── Backgrounds ── */
+  --dark:var(--v-bg);
+  --dark-2:#0E0E14;
+  --dark-3:var(--v-popup);
+
+  /* ── Text / UI neutrals ── */
+  --gray:var(--n50);
+  --gray-mid:var(--n40);
+  --gray-light:var(--n20);
+  --white:#FFFFFF;
+
+  /* ── Gradients ── */
+  --grad-main:linear-gradient(135deg,#4FD8F5,#00B3E3,#7B4FD8);
+  --grad-accent:linear-gradient(135deg,#A855F7,#E040FB);
+  --grad-warm:linear-gradient(135deg,var(--c-yellow),var(--c-orange));
+  --grad-green:linear-gradient(135deg,var(--c-teal),var(--c-green));
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Roboto',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden;}
+
+/* ── STICKY NAV ── */
+.sticky-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,15,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(79,216,245,.12);padding:0 40px;height:60px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Roboto',sans-serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;gap:26px;list-style:none;}
+.nav-links a{font-family:'Roboto',sans-serif;font-size:10px;color:var(--gray-mid);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--cyan);}
+.nav-cta{background:var(--grad-main);color:var(--dark)!important;font-weight:700!important;padding:8px 22px;border-radius:100px;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:48px 40px 60px;position:relative;overflow:hidden;background:var(--dark-2);background-image:url('https://ollienicklin.com/images/title-image3.jpg');background-size:cover;background-position:center top;background-repeat:no-repeat;}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.hero-bg::before{content:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(79,216,245,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,216,245,.04) 1px,transparent 1px);background-size:60px 60px;animation:gridPulse 4s ease-in-out infinite;z-index:1;}
+@keyframes gridPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.2;animation:float 6s ease-in-out infinite;z-index:2;}
+.orb-1{width:500px;height:500px;background:var(--purple);top:-100px;left:-100px;}
+.orb-2{width:400px;height:400px;background:var(--cyan);bottom:-50px;right:-50px;animation-delay:-3s;}
+.orb-3{width:300px;height:300px;background:var(--pink);top:40%;left:50%;animation:float3 6s ease-in-out infinite;animation-delay:-1.5s;}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-20px)}}
+@keyframes float3{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(calc(-50% + 20px),calc(-50% - 20px))}}
+.scanline{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:2;}
+.hero-eyebrow,.hero-title,.hero-roman,.hero-tagline,.hero-ctas,.hero-stats,.lang-link{position:relative;z-index:3;}
+.hero-eyebrow{font-family:'Roboto',sans-serif;font-size:12px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;margin-bottom:0;display:inline-flex;align-items:center;gap:12px;text-shadow:0 1px 12px rgba(0,0,0,.8);}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:40px;height:1px;background:var(--cyan);opacity:.5;}
+.hero-title{font-family:'Roboto',sans-serif;font-size:clamp(56px,8vw,96px);font-weight:700;line-height:1;letter-spacing:-.02em;margin-bottom:8px;}
+.hero-title-line1{color:var(--white);}
+.hero-title-line2{background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-roman{font-family:'Roboto',sans-serif;font-size:clamp(12px,1.6vw,17px);color:var(--purple-light);letter-spacing:.3em;margin-bottom:40px;display:block;}
+.hero-tagline{font-size:clamp(15px,2vw,19px);color:var(--gray-light);max-width:680px;margin:0 auto 48px;line-height:1.7;font-weight:300;}
+.hero-tagline strong{color:var(--white);font-weight:600;}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+.btn-primary{display:inline-block;padding:16px 40px;background:var(--grad-main);color:var(--dark);font-family:'Roboto',sans-serif;font-weight:700;font-size:15px;letter-spacing:.05em;text-decoration:none;border-radius:100px;transition:opacity .2s,transform .2s;text-transform:uppercase;}
+.btn-primary:hover{opacity:.9;transform:translateY(-2px);}
+.btn-secondary{display:inline-block;padding:16px 40px;border:1px solid rgba(79,216,245,.4);color:var(--cyan);font-family:'Roboto',sans-serif;font-weight:600;font-size:15px;letter-spacing:.05em;text-decoration:none;border-radius:100px;transition:border-color .2s,background .2s,transform .2s;text-transform:uppercase;}
+.btn-secondary:hover{border-color:var(--cyan);background:rgba(79,216,245,.08);transform:translateY(-2px);}
+.hero-stats{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+.stat-pill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:12px 26px;text-align:center;}
+.stat-pill .stat-num{font-family:'Roboto',sans-serif;font-size:21px;font-weight:700;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+.stat-pill .stat-label{font-size:10px;color:var(--gray-mid);letter-spacing:.1em;text-transform:uppercase;font-family:'Roboto',sans-serif;}
+.lang-link{position:absolute;bottom:32px;right:40px;font-family:'Roboto',sans-serif;font-size:12px;color:var(--purple-light);text-decoration:none;letter-spacing:.1em;border-bottom:1px solid rgba(168,85,247,.4);padding-bottom:2px;transition:color .2s;}
+.lang-link:hover{color:var(--pink);}
+
+/* ── SHARED ── */
+section{position:relative;}
+.section-inner{max-width:1200px;margin:0 auto;padding:100px 40px;}
+.section-eyebrow{font-family:'Roboto',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px;display:block;}
+.section-title{font-family:'Roboto',sans-serif;font-size:clamp(30px,4vw,50px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:20px;}
+.section-title .accent{background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-title .accent-purple{background:var(--grad-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-lead{font-size:17px;color:var(--gray-light);line-height:1.7;max-width:640px;}
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(79,216,245,.15),transparent);}
+
+/* ── INTRO ── */
+.intro-section{background:var(--dark-2);border-top:1px solid rgba(79,216,245,.1);}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.tool-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:4px;font-family:'Roboto',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;border:1px solid;transition:transform .15s;}
+.chip:hover{transform:translateY(-2px);}
+.chip-cyan{border-color:var(--cyan);color:var(--cyan);background:rgba(79,216,245,.05);}
+.chip-purple{border-color:var(--purple-light);color:var(--purple-light);background:rgba(168,85,247,.05);}
+.chip-pink{border-color:var(--pink);color:var(--pink);background:rgba(224,64,251,.05);}
+.chip-gold{border-color:var(--gold);color:var(--gold);background:rgba(245,158,11,.05);}
+.terminal-card{background:#0D0D1A;border:1px solid rgba(79,216,245,.2);border-radius:12px;overflow:hidden;}
+.terminal-header{padding:12px 16px;background:rgba(79,216,245,.05);border-bottom:1px solid rgba(79,216,245,.1);display:flex;align-items:center;gap:8px;}
+.terminal-dot{width:10px;height:10px;border-radius:50%;}
+.terminal-dot.red{background:#FF5F57;}.terminal-dot.yellow{background:#FFBD2E;}.terminal-dot.green{background:#28CA41;}
+.terminal-title{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--gray-mid);margin-left:8px;}
+.terminal-body{padding:24px;font-family:'Roboto Mono',monospace;font-size:13px;line-height:1.9;}
+.t-prompt{color:var(--cyan);}.t-cmd{color:var(--white);}.t-output{color:var(--purple-light);}.t-comment{color:var(--gray);}.t-success{color:#4ADE80;}
+.t-cursor{display:inline-block;width:8px;height:14px;background:var(--cyan);animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ── STEPS ── */
+.steps-section{background:var(--dark);}
+.steps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:60px;}
+.step-card{background:var(--dark-3);padding:30px 22px;position:relative;transition:background .2s;}
+.step-card:hover{background:rgba(79,216,245,.04);}
+.step-card:first-child{border-radius:12px 0 0 12px;}.step-card:last-child{border-radius:0 12px 12px 0;}
+.step-num{font-family:'Roboto',sans-serif;font-size:11px;color:var(--cyan);letter-spacing:.15em;margin-bottom:14px;display:block;}
+.step-icon{font-size:26px;margin-bottom:14px;display:block;}
+.step-title{font-family:'Roboto',sans-serif;font-weight:700;font-size:14px;margin-bottom:8px;color:var(--white);}
+.step-desc{font-size:12px;color:var(--gray-mid);line-height:1.6;}
+.step-connector{position:absolute;top:46px;right:-14px;color:var(--cyan);font-size:18px;z-index:1;opacity:.4;}
+.step-card:last-child .step-connector{display:none;}
+
+/* ── CATEGORIES ── */
+.categories-section{background:var(--dark-2);border-top:1px solid rgba(123,79,216,.15);}
+.categories-header{text-align:center;margin-bottom:60px;}
+.categories-header .section-lead{margin:0 auto;text-align:center;}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px;}
+.cat-card{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);transition:border-color .2s,transform .2s;background:var(--dark-3);}
+.cat-card:hover{border-color:rgba(79,216,245,.3);transform:translateY(-4px);}
+.cat-card-header{padding:26px 22px 18px;border-bottom:1px solid rgba(255,255,255,.06);}
+.cat-icon{font-size:30px;margin-bottom:12px;display:block;}
+.cat-name{font-family:'Roboto',sans-serif;font-size:17px;font-weight:700;margin-bottom:6px;line-height:1.2;}
+.cat-name.cyan{color:var(--cyan);}.cat-name.purple{color:var(--purple-light);}.cat-name.pink{color:var(--pink);}.cat-name.gold{color:var(--gold);}
+.cat-core{font-family:'Roboto',sans-serif;font-size:9px;letter-spacing:.08em;margin-bottom:10px;opacity:.7;}
+.cat-core.cyan{color:var(--cyan);}.cat-core.purple{color:var(--purple-light);}.cat-core.pink{color:var(--pink);}.cat-core.gold{color:var(--gold);}
+.cat-desc{font-size:12px;color:var(--gray-mid);line-height:1.6;}
+.cat-card-body{padding:18px 22px;}
+.cat-examples-label{font-family:'Roboto',sans-serif;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gray);margin-bottom:10px;display:block;}
+.cat-examples li{font-size:12px;color:var(--gray-light);padding:4px 0;padding-left:14px;position:relative;list-style:none;}
+.cat-examples li::before{content:'→';position:absolute;left:0;color:var(--cyan);font-family:'Roboto',sans-serif;font-size:10px;}
+.cat-badge{display:inline-flex;align-items:center;gap:5px;margin-top:12px;padding:5px 10px;border-radius:4px;font-family:'Roboto',sans-serif;font-size:9px;font-weight:700;letter-spacing:.06em;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:var(--gold);}
+
+/* ── JUDGING ── */
+.judging-section{background:var(--dark);border-top:1px solid rgba(79,216,245,.08);}
+.judging-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:60px;}
+.judging-col-title{font-family:'Roboto',sans-serif;font-weight:700;font-size:13px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08);}
+.judging-col-title.cyan{color:var(--cyan);}.judging-col-title.purple{color:var(--purple-light);}.judging-col-title.pink{color:var(--pink);}.judging-col-title.gold{color:var(--gold);}
+.criteria-item{margin-bottom:15px;}
+.criteria-label{display:flex;justify-content:space-between;font-size:10px;color:var(--gray-light);margin-bottom:5px;font-family:'Roboto',sans-serif;}
+.criteria-pct{color:var(--cyan);}
+.criteria-bar{height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;}
+.criteria-sub{font-size:11px;color:var(--gray-mid);margin-top:5px;line-height:1.5;}
+.criteria-fill{height:100%;border-radius:2px;}
+.fill-cyan{background:linear-gradient(90deg,var(--blue),var(--cyan));}.fill-purple{background:linear-gradient(90deg,var(--purple),var(--purple-light));}.fill-pink{background:linear-gradient(90deg,var(--purple-light),var(--pink));}.fill-gold{background:linear-gradient(90deg,#D97706,var(--gold));}
+
+/* ── PRIZES ── */
+.prizes-section{background:var(--dark-2);}
+.prizes-header{text-align:center;margin-bottom:60px;}
+.prize-total{display:inline-block;font-family:'Roboto',sans-serif;font-size:clamp(42px,6vw,70px);font-weight:700;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;}
+.prize-total-label{font-family:'Roboto',sans-serif;font-size:11px;color:var(--gray-mid);letter-spacing:.12em;text-transform:uppercase;margin-bottom:48px;}
+.prizes-table{display:grid;grid-template-columns:120px repeat(4,1fr);gap:2px;background:rgba(255,255,255,.04);border-radius:12px;overflow:hidden;margin-bottom:40px;}
+.pt-header,.pt-cell{padding:15px 14px;background:var(--dark-3);}
+.pt-header{font-family:'Roboto',sans-serif;font-weight:700;font-size:12px;}
+.pt-header.col-cat{background:var(--dark-2);color:var(--gray-mid);font-size:10px;font-family:'Roboto',sans-serif;letter-spacing:.1em;}
+.pt-header.cyan{color:var(--cyan);text-align:center;font-size:11px;}.pt-header.purple{color:var(--purple-light);text-align:center;font-size:11px;}.pt-header.pink{color:var(--pink);text-align:center;font-size:11px;}.pt-header.gold{color:var(--gold);text-align:center;font-size:11px;}
+.pt-row-label{background:var(--dark-2);padding:13px 14px;display:flex;align-items:center;gap:7px;}
+.pt-row-label .medal{font-size:14px;}.pt-row-label .place{font-family:'Roboto',sans-serif;font-size:12px;font-weight:600;color:var(--gray-light);}
+.pt-cell{text-align:center;font-family:'Roboto',sans-serif;font-size:13px;font-weight:600;color:var(--white);display:flex;align-items:center;justify-content:center;}
+.pt-cell.top{font-size:15px;background:rgba(79,216,245,.04);}
+.special-awards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;}
+.special-card{background:var(--dark-3);border:1px solid rgba(160,160,180,.15);border-radius:10px;padding:22px 18px;text-align:center;transition:border-color .2s,transform .2s;}
+.special-card:hover{transform:translateY(-3px);}
+.special-icon{font-size:26px;margin-bottom:10px;display:block;}
+.special-name{font-family:'Roboto',sans-serif;font-weight:700;font-size:14px;color:var(--purple-light);margin-bottom:5px;}
+.special-prize{font-family:'Roboto',sans-serif;font-size:12px;color:var(--gray-mid);margin-bottom:7px;}
+.special-desc{font-size:11px;color:var(--gray);line-height:1.5;}
+
+/* ── RULES ── */
+.rules-section{background:var(--dark);}
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px;}
+.rules-block-title{font-family:'Roboto',sans-serif;font-weight:700;font-size:16px;color:var(--cyan);margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+.rule-item{display:flex;gap:13px;margin-bottom:16px;align-items:flex-start;}
+.rule-num{font-family:'Roboto',sans-serif;font-size:10px;color:var(--cyan);background:rgba(79,216,245,.08);border:1px solid rgba(79,216,245,.2);border-radius:4px;padding:3px 7px;flex-shrink:0;margin-top:2px;}
+.rule-text{font-size:13px;color:var(--gray-light);line-height:1.6;}
+.rule-text strong{color:var(--white);}
+.rule-new{display:inline-block;font-family:'Roboto',sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;background:rgba(79,216,245,.15);border:1px solid rgba(79,216,245,.4);color:var(--cyan);padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;}
+.submission-list{list-style:none;}
+.submission-list li{font-size:13px;color:var(--gray-light);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);padding-left:16px;position:relative;line-height:1.5;}
+.submission-list li::before{content:'▸';position:absolute;left:0;color:var(--purple-light);font-size:10px;top:10px;}
+.submission-list li:last-child{border-bottom:none;}
+.submission-list li em{display:block;font-size:11px;color:var(--gray);font-style:italic;margin-top:3px;}
+.cat-rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;}
+.cat-rule-card{background:var(--dark-3);border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.06);}
+.cat-rule-header{padding:14px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.06);}
+.cat-rule-header span{font-family:'Roboto',sans-serif;font-weight:700;font-size:14px;}
+.cat-rule-body{padding:16px 18px;}
+.cat-rule-body ul{list-style:none;}
+.cat-rule-body li{font-size:12px;color:var(--gray-light);padding:6px 0;padding-left:14px;position:relative;line-height:1.5;border-bottom:1px solid rgba(255,255,255,.04);}
+.cat-rule-body li:last-child{border-bottom:none;}
+.cat-rule-body li::before{content:'→';position:absolute;left:0;font-family:'Roboto',sans-serif;font-size:10px;color:var(--cyan);}
+.cat-rule-body li strong{color:var(--white);}
+.cat-rule-body li em{display:block;font-size:11px;color:var(--gray);font-style:normal;margin-top:2px;}
+
+/* ── TIMELINE ── */
+.timeline-section{background:var(--dark-2);border-top:1px solid rgba(123,79,216,.1);}
+.countdown-block{background:var(--grad-main);border-radius:16px;padding:44px;text-align:center;margin-bottom:80px;}
+.countdown-label{font-family:'Roboto',sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(10,10,15,.7);margin-bottom:12px;display:block;}
+.countdown-title{font-family:'Roboto',sans-serif;font-size:19px;font-weight:700;color:var(--dark);margin-bottom:30px;}
+.countdown-digits{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;}
+.countdown-unit{text-align:center;}
+.countdown-num{font-family:'Roboto',sans-serif;font-size:clamp(42px,6.5vw,66px);font-weight:700;color:var(--dark);line-height:1;display:block;background:rgba(255,255,255,.2);border-radius:8px;padding:10px 16px;min-width:80px;}
+.countdown-unit-label{font-family:'Roboto',sans-serif;font-size:10px;color:rgba(10,10,15,.6);letter-spacing:.1em;text-transform:uppercase;margin-top:7px;display:block;}
+.timeline-list{display:flex;flex-direction:column;}
+.timeline-item{display:grid;grid-template-columns:175px 34px 1fr;gap:0;align-items:start;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.timeline-item:last-child{border-bottom:none;}
+.timeline-date{font-family:'Roboto',sans-serif;font-size:11px;color:var(--cyan);padding-top:3px;padding-right:16px;}
+.timeline-dot-col{display:flex;flex-direction:column;align-items:center;}
+.timeline-dot{width:12px;height:12px;border-radius:50%;background:var(--cyan);border:2px solid var(--dark-2);box-shadow:0 0 8px var(--cyan);flex-shrink:0;margin-top:4px;}
+.timeline-dot.purple{background:var(--purple-light);box-shadow:0 0 8px var(--purple-light);}
+.timeline-dot.pink{background:var(--pink);box-shadow:0 0 8px var(--pink);}
+.timeline-dot.gold{background:var(--gold);box-shadow:0 0 8px var(--gold);}
+.timeline-line{width:1px;flex:1;background:rgba(79,216,245,.1);margin-top:4px;min-height:32px;}
+.timeline-content{padding-left:18px;}
+.timeline-content strong{font-family:'Roboto',sans-serif;font-weight:600;font-size:14px;color:var(--white);display:block;margin-bottom:3px;}
+.timeline-content p{font-size:12px;color:var(--gray-mid);line-height:1.5;}
+
+/* ── WORKSHOPS ── */
+.workshops-section{background:var(--dark);}
+.workshops-label{font-family:'Roboto',sans-serif;font-size:10px;color:var(--gray-mid);letter-spacing:.1em;margin-bottom:18px;display:block;text-transform:uppercase;border-left:2px solid var(--cyan);padding-left:12px;}
+.workshop-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:44px;}
+.workshop-card{background:var(--dark-3);border:1px solid rgba(255,255,255,.06);border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s;cursor:pointer;}
+.workshop-card:hover{border-color:rgba(79,216,245,.3);transform:translateY(-2px);}
+.workshop-thumb{background:linear-gradient(135deg,#1A1A2E,#16213E);height:84px;display:flex;align-items:center;justify-content:center;font-size:26px;}
+.workshop-info{padding:12px;}
+.workshop-title{font-family:'Roboto',sans-serif;font-size:11px;font-weight:600;color:var(--white);line-height:1.4;margin-bottom:5px;}
+.workshop-meta{font-family:'Roboto',sans-serif;font-size:9px;color:var(--gray);letter-spacing:.04em;line-height:1.5;}
+.workshop-date{font-family:'Roboto',sans-serif;font-size:10px;color:var(--cyan);margin-top:5px;}
+
+/* ── FINAL CTA ── */
+.final-cta{background:var(--dark-2);border-top:1px solid rgba(79,216,245,.1);}
+.final-cta-inner{max-width:1200px;margin:0 auto;padding:100px 40px;text-align:center;}
+.final-cta-title{font-family:'Roboto',sans-serif;font-size:clamp(34px,5vw,62px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:20px;}
+.final-cta-sub{font-size:17px;color:var(--gray-mid);margin-bottom:48px;max-width:520px;margin-left:auto;margin-right:auto;}
+
+
+/* ── STATS BAR ── */
+.stats-bar{background:var(--dark-3);border-bottom:1px solid rgba(79,216,245,.1);}
+.stats-bar-inner{max-width:1200px;margin:0 auto;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:center;gap:0;}
+.sbar-pill{display:flex;align-items:center;gap:10px;padding:0 28px;}
+.sbar-num{font-family:'Roboto',sans-serif;font-size:15px;font-weight:700;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap;}
+.sbar-label{font-size:11px;color:var(--gray-mid);letter-spacing:.06em;white-space:nowrap;}
+.sbar-divider{width:1px;height:24px;background:rgba(255,255,255,.1);flex-shrink:0;}
+.sbar-cta{padding:9px 24px !important;font-size:12px !important;margin-left:20px;}
+@media(max-width:700px){.stats-bar-inner{flex-wrap:wrap;height:auto;padding:12px 20px;gap:12px;justify-content:center;}.sbar-divider{display:none;}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){.cat-grid{grid-template-columns:repeat(2,1fr);}.judging-grid{grid-template-columns:repeat(2,1fr);}.prizes-table{overflow-x:auto;}.special-awards{grid-template-columns:repeat(2,1fr);}.workshop-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:900px){.intro-grid,.rules-grid,.cat-rules-grid{grid-template-columns:1fr;}.steps-grid{grid-template-columns:repeat(2,1fr);}.cat-grid,.judging-grid{grid-template-columns:1fr;}.nav-links{display:none;}.timeline-item{grid-template-columns:130px 26px 1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav class="sticky-nav">
+  <span class="nav-logo">VIVERSE · Hackathon III</span>
+  <ul class="nav-links">
+    <li><a href="#intro">About</a></li>
+    <li><a href="#how">How to Enter</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#prizes">Prizes</a></li>
+    <li><a href="#rules">Rules</a></li>
+    <li><a href="#dates">Dates</a></li>
+    <li><a href="#workshops">Workshops</a></li>
+    <li><a href="#inspiration">Inspiration</a></li>
+    <li><a href="#support">Resources</a></li>
+    <li><a href="#" class="nav-cta">Sign Up</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="scanline"></div>
+  </div>
+  <span class="hero-eyebrow">HTC VIVERSE · Global Employee Competition</span>
+  <a href="#" class="lang-link">繁體中文版 →</a>
+</section>
+
+<!-- ══ STATS BAR ══ -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="sbar-pill"><span class="sbar-num">$30K USD</span><span class="sbar-label">Prize Pool</span></div>
+    <div class="sbar-divider"></div>
+    <div class="sbar-pill"><span class="sbar-num">4</span><span class="sbar-label">Categories</span></div>
+    <div class="sbar-divider"></div>
+    <div class="sbar-pill"><span class="sbar-num">24</span><span class="sbar-label">Prizes to Win</span></div>
+    <div class="sbar-divider"></div>
+    <div class="sbar-pill"><span class="sbar-num">15 Jun</span><span class="sbar-label">Launches</span></div>
+    <div class="sbar-divider"></div>
+    <a href="#" class="btn-primary sbar-cta">Sign Up Now →</a>
+  </div>
+</div>
+
+<!-- ══ INTRO ══ -->
+<section class="intro-section" id="intro">
+  <div class="section-inner">
+    <div class="intro-grid">
+      <div>
+        <span class="section-eyebrow">// what's new in Hackathon III</span>
+        <h2 class="section-title">Welcome to<br><span class="accent">Hackathon III</span></h2>
+        <p class="section-lead">Choose your teammates, pool your ideas, and get ready to make something inspirational. Win BIG cash prizes, special awards, and company-wide recognition!</p>
+        <p class="section-lead" style="margin-top:16px;font-size:15px;color:var(--gray-mid);">This Hackathon goes beyond PlayCanvas and VIVERSE Studio — introducing AI tools and creator support resources that empower you to bring ideas to life with a lower barrier to entry. No matter which engine or tool you build with, you can directly upload and showcase your project. Game engines are still welcome — but the stage now belongs to creators who build smart.</p>
+</div>
+      <div class="terminal-card">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span>
+          <span class="terminal-title">viverse-hackathon-iii ~ build</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">→ </span><span class="t-cmd">describe your project idea</span></div>
+          <div style="margin-top:8px"><span class="t-output">"A fantasy gallery where visitors trigger generative art"</span></div>
+          <div style="margin-top:12px"><span class="t-prompt">→ </span><span class="t-cmd">select tools</span></div>
+          <div style="margin-top:6px"><span class="t-comment"># Cursor, Claude, OpenBrush,</span></div>
+          <div><span class="t-comment"># VIVE Morph, Unity MCP...</span></div>
+          <div style="margin-top:12px"><span class="t-prompt">→ </span><span class="t-cmd">publish to VIVERSE</span></div>
+          <div style="margin-top:8px"><span class="t-success">✓ World published successfully</span></div>
+          <div style="margin-top:8px"><span class="t-success">✓ Hackathon III submission received</span></div>
+          <div style="margin-top:12px"><span class="t-prompt">→ </span><span class="t-cmd">await results</span></div>
+          <div style="margin-top:8px"><span class="t-output">Winner announcement: October 2026</span><span class="t-cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ HOW TO ENTER ══ -->
+<section class="steps-section" id="how">
+  <div class="section-inner">
+    <span class="section-eyebrow">// five easy steps</span>
+    <h2 class="section-title">How to <span class="accent">Enter</span></h2>
+    <p style="color:var(--gray-mid);font-size:13px;font-family:'Roboto',sans-serif;margin-bottom:0;">* Sign-up and submission links provided once ready.</p>
+    <div class="steps-grid">
+      <div class="step-card"><span class="step-num">01</span><span class="step-icon">🌐</span><div class="step-title">Join VIVERSE</div><p class="step-desc">Create your account and explore what other creators have built in VIVERSE.</p><span class="step-connector">›</span></div>
+      <div class="step-card"><span class="step-num">02</span><span class="step-icon">👥</span><div class="step-title">Register Your Team</div><p class="step-desc">Sign up for Hackathon III. Go solo or team up — max 3 people. Pick a category; adjustable at submission.</p><span class="step-connector">›</span></div>
+      <div class="step-card"><span class="step-num">03</span><span class="step-icon">⚡</span><div class="step-title">Build It</div><p class="step-desc">Vibe code it, shoot it, paint it in OpenBrush, prompt it with AI — any tool, any engine. Your vision, your rules.</p><span class="step-connector">›</span></div>
+      <div class="step-card"><span class="step-num">04</span><span class="step-icon">🚀</span><div class="step-title">Publish &amp; Submit</div><p class="step-desc">Publish your creation to VIVERSE, then submit via the official Hackathon III submission link.</p><span class="step-connector">›</span></div>
+      <div class="step-card"><span class="step-num">05</span><span class="step-icon">🏆</span><div class="step-title">Get Votes</div><p class="step-desc">Invite colleagues, friends, and family to visit and like your project. Fan Favourite is decided by everyone.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="#" class="btn-primary">Register Your Team →</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ CATEGORIES ══ -->
+<section class="categories-section" id="categories">
+  <div class="section-inner">
+    <div class="categories-header">
+      <span class="section-eyebrow">// categories</span>
+      <h2 class="section-title">Four Tracks. <span class="accent-purple">Endless Ideas.</span></h2>
+      <p class="section-lead">Each category is judged separately. One team wins per award — 24 prizes up for grabs.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🎮</span>
+          <div class="cat-name cyan">Game Experience</div>
+          <div class="cat-core cyan">CORE: FUN + PLAYABILITY</div>
+          <p class="cat-desc">Projects built around gameplay — missions, puzzles, competition, and fun. Interactivity is king.</p>
+        </div>
+        <div class="cat-card-body">
+          <span class="cat-examples-label">Examples</span>
+          <ul class="cat-examples">
+            <li>Mission-based puzzle worlds</li><li>Music rhythm games</li><li>Platform adventure games</li>
+            <li>Simulation &amp; management games</li><li>Competitive battle arenas</li><li>Multiplayer co-op missions</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🎨</span>
+          <div class="cat-name purple">Immersive 3D Art</div>
+          <div class="cat-core purple">CORE: IMMERSION + ARTISTIC EXPRESSION</div>
+          <p class="cat-desc">Creative worlds centred on art and design — immersive spatial experiences with interactive elements.</p>
+        </div>
+        <div class="cat-card-body">
+          <span class="cat-examples-label">Examples</span>
+          <ul class="cat-examples">
+            <li>Immersive interactive art scenes</li><li>Virtual galleries &amp; cultural tours</li><li>OpenBrush-painted worlds</li>
+            <li>Art-style scene creation</li><li>Immersive music performance spaces</li><li>Spatial visual art experiences</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🤖</span>
+          <div class="cat-name pink">AI Agent &amp; Interaction</div>
+          <div class="cat-core pink">CORE: PROBLEM SOLVING + INTERACTION + TASK COMPLETION</div>
+          <p class="cat-desc">Worlds that put AI Agents at the centre — solving problems, guiding users, and creating meaningful interactions.</p>
+          <span class="cat-badge">⚠ Extra rules apply</span>
+        </div>
+        <div class="cat-card-body">
+          <span class="cat-examples-label">Examples</span>
+          <ul class="cat-examples">
+            <li>AI-guided interactive experiences</li><li>Agent-driven task completion worlds</li><li>Conversational AI companions</li>
+            <li>Smart NPC-driven narratives</li><li>AI-powered learning experiences</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-header">
+          <span class="cat-icon">🎬</span>
+          <div class="cat-name gold">Short-Form Drama</div>
+          <div class="cat-core gold">CORE: STORYTELLING + AUDIENCE ENGAGEMENT</div>
+          <p class="cat-desc">AI-produced short video series — compelling characters, vertical format, stories that land in minutes.</p>
+          <span class="cat-badge">⚠ Extra rules apply</span>
+        </div>
+        <div class="cat-card-body">
+          <span class="cat-examples-label">Examples</span>
+          <ul class="cat-examples">
+            <li>AI-generated episodic drama</li><li>Vertical format mini-series (9:16)</li><li>Character-driven short stories</li>
+            <li>Comedy or emotional short films</li><li>Narrative world-building series</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Special Awards -->
+    <div style="margin-top:56px;">
+      <span class="section-eyebrow" style="text-align:center;display:block;">// special awards</span>
+      <h3 style="font-family:'Roboto',sans-serif;font-weight:700;font-size:clamp(24px,3vw,36px);text-align:center;margin-bottom:10px;">Special <span style="background:var(--grad-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Awards</span> 🏆</h3>
+      <p style="text-align:center;font-size:13px;color:var(--gray-mid);margin-bottom:32px;">$940 USD each &nbsp;·&nbsp; Judges select 3 finalists per award</p>
+      <div class="special-awards">
+        <div class="special-card" style="border-color:rgba(61,214,140,.25);"><span class="special-icon">❤️</span><div class="special-name" style="color:var(--c-green);">Fan Favourite</div><div class="special-prize">$940 USD</div><div class="special-desc">Highest combined likes + profile followers during the voting period. Not limited to finalists.</div></div>
+        <div class="special-card" style="border-color:rgba(245,200,66,.25);"><span class="special-icon">🎬</span><div class="special-name" style="color:var(--c-yellow);">Best Trailer</div><div class="special-prize">$940 USD</div><div class="special-desc">The trailer that most effectively captures attention and inspires interest in the project.</div></div>
+        <div class="special-card" style="border-color:rgba(245,124,50,.25);"><span class="special-icon">💡</span><div class="special-name" style="color:var(--c-orange);">Best Innovation</div><div class="special-prize">$940 USD</div><div class="special-desc">The project with the most innovative concept and execution.</div></div>
+        <div class="special-card" style="border-color:rgba(0,157,231,.25);"><span class="special-icon">🤖</span><div class="special-name" style="color:var(--v-blue);">Best AI Integration</div><div class="special-prize">$940 USD</div><div class="special-desc">The project with the most effective and creative use of AI.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ JUDGING ══ -->
+<section class="judging-section">
+  <div class="section-inner">
+    <span class="section-eyebrow">// how you're judged</span>
+    <h2 class="section-title">Judging <span class="accent">Criteria</span></h2>
+    <p class="section-lead" style="margin-bottom:0">Each category has its own weighted criteria. Build to your strengths.</p>
+    <div class="judging-grid">
+      <div>
+        <div class="judging-col-title cyan">🎮 Game Experience</div>
+        <div class="criteria-item"><div class="criteria-label"><span>Game Mechanics &amp; Fun Factor</span><span class="criteria-pct">30%</span></div><div class="criteria-bar"><div class="criteria-fill fill-cyan" style="width:30%"></div></div><div class="criteria-sub">How enjoyable and unique the gameplay is</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>Gameplay Experience &amp; Controls</span><span class="criteria-pct">25%</span></div><div class="criteria-bar"><div class="criteria-fill fill-cyan" style="width:25%"></div></div><div class="criteria-sub">Ease of learning and smoothness of controls</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>Interaction &amp; Engagement</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-cyan" style="width:15%"></div></div><div class="criteria-sub">Level of interaction, including single-player or multiplayer experiences</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>Content &amp; Level Design</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-cyan" style="width:15%"></div></div><div class="criteria-sub">Variety, progression, and replayability</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>UX, Cross-device &amp; Completeness</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-cyan" style="width:15%"></div></div><div class="criteria-sub">Ease of use, smooth flow, cross-device accessibility, and overall completeness</div></div>
+      </div>
+      <div>
+        <div class="judging-col-title purple">🎨 Immersive 3D Art</div>
+        <div class="criteria-item"><div class="criteria-label"><span>Artistic Expression &amp; Creativity</span><span class="criteria-pct">30%</span></div><div class="criteria-bar"><div class="criteria-fill fill-purple" style="width:30%"></div></div><div class="criteria-sub">Visual quality, consistency of style, and memorability</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>Immersion &amp; Spatial Experience</span><span class="criteria-pct">25%</span></div><div class="criteria-bar"><div class="criteria-fill fill-purple" style="width:25%"></div></div><div class="criteria-sub">Sense of atmosphere and whether users feel immersed in the space</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>Interaction Design</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-purple" style="width:15%"></div></div><div class="criteria-sub">Explorable and interactive elements</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>Visual &amp; Production Quality</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-purple" style="width:15%"></div></div><div class="criteria-sub">3D models, lighting, and attention to detail</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>UX, Cross-device &amp; Completeness</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-purple" style="width:15%"></div></div><div class="criteria-sub">Ease of use, smooth flow, cross-device accessibility, and overall completeness</div></div>
+      </div>
+      <div>
+        <div class="judging-col-title pink">🤖 AI Agent &amp; Interaction</div>
+        <div class="criteria-item"><div class="criteria-label"><span>Problem Solving &amp; Interaction Value</span><span class="criteria-pct">30%</span></div><div class="criteria-bar"><div class="criteria-fill fill-pink" style="width:30%"></div></div><div class="criteria-sub">Ability to address user needs, improve experiences, or create meaningful interactions</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>Agent Workflow Design &amp; Execution</span><span class="criteria-pct">25%</span></div><div class="criteria-bar"><div class="criteria-fill fill-pink" style="width:25%"></div></div><div class="criteria-sub">Ability to understand goals, plan actions, guide users, and respond appropriately</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>AI Effectiveness</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-pink" style="width:15%"></div></div><div class="criteria-sub">How effectively AI enhances efficiency, content quality, interaction, or overall experience</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>Interaction Quality &amp; AI Highlights</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-pink" style="width:15%"></div></div><div class="criteria-sub">Natural interactions, reasonable responses, and distinctive AI-driven experiences</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>UX, Cross-device &amp; Completeness</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-pink" style="width:15%"></div></div><div class="criteria-sub">Ease of use, smooth flow, cross-device accessibility, and overall completeness</div></div>
+      </div>
+      <div>
+        <div class="judging-col-title gold">🎬 Short-Form Drama</div>
+        <div class="criteria-item"><div class="criteria-label"><span>Storytelling &amp; Audience Engagement</span><span class="criteria-pct">30%</span></div><div class="criteria-bar"><div class="criteria-fill fill-gold" style="width:30%"></div></div><div class="criteria-sub">Story coherence, audience engagement, and narrative impact</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>Creativity &amp; Character Development</span><span class="criteria-pct">25%</span></div><div class="criteria-bar"><div class="criteria-fill fill-gold" style="width:25%"></div></div><div class="criteria-sub">Memorability of characters and originality of storytelling</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>Audience Appeal &amp; Emotional Resonance</span><span class="criteria-pct">20%</span></div><div class="criteria-bar"><div class="criteria-fill fill-gold" style="width:20%"></div></div><div class="criteria-sub">Ability to engage viewers and evoke emotional responses</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>Video Quality &amp; Presentation</span><span class="criteria-pct">10%</span></div><div class="criteria-bar"><div class="criteria-fill fill-gold" style="width:10%"></div></div><div class="criteria-sub">Quality of visuals, audio, editing, pacing, and overall presentation</div></div>
+        <div class="criteria-item"><div class="criteria-label"><span>UX, Cross-device &amp; Completeness</span><span class="criteria-pct">15%</span></div><div class="criteria-bar"><div class="criteria-fill fill-gold" style="width:15%"></div></div><div class="criteria-sub">Ease of use, smooth flow, cross-device accessibility, and overall completeness</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ PRIZES ══ -->
+<section class="prizes-section" id="prizes">
+  <div class="section-inner">
+    <div class="prizes-header">
+      <span class="section-eyebrow">// awards</span>
+      <h2 class="section-title">Win <span class="accent">Big.</span></h2>
+      <div class="prize-total">$30,000 USD</div>
+      <div class="prize-total-label">Total Prize Pool &nbsp;·&nbsp; Major $26,200 + Special $3,750</div>
+      <div class="prizes-table">
+        <div class="pt-header col-cat">Place</div>
+        <div class="pt-header cyan">🎮 Game</div>
+        <div class="pt-header purple">🎨 3D Art</div>
+        <div class="pt-header pink">🤖 AI Agent</div>
+        <div class="pt-header gold">🎬 Drama</div>
+        <div class="pt-row-label"><span class="medal">🥇</span><span class="place">1st</span></div>
+        <div class="pt-cell top">$2,500 USD</div><div class="pt-cell top">$2,500 USD</div><div class="pt-cell top">$2,500 USD</div><div class="pt-cell top">$2,500 USD</div>
+        <div class="pt-row-label"><span class="medal">🥈</span><span class="place">2nd</span></div>
+        <div class="pt-cell">$1,875 USD</div><div class="pt-cell">$1,875 USD</div><div class="pt-cell">$1,875 USD</div><div class="pt-cell">$1,875 USD</div>
+        <div class="pt-row-label"><span class="medal">🥉</span><span class="place">3rd</span></div>
+        <div class="pt-cell">$1,250 USD</div><div class="pt-cell">$1,250 USD</div><div class="pt-cell">$1,250 USD</div><div class="pt-cell">$1,250 USD</div>
+        <div class="pt-row-label"><span class="medal">🏅</span><span class="place">4th</span></div>
+        <div class="pt-cell">$625 USD</div><div class="pt-cell">$625 USD</div><div class="pt-cell">$625 USD</div><div class="pt-cell">$625 USD</div>
+        <div class="pt-row-label"><span class="medal">🎖️</span><span class="place">5th</span></div>
+        <div class="pt-cell">$315 USD</div><div class="pt-cell">$315 USD</div><div class="pt-cell">$315 USD</div><div class="pt-cell">$315 USD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ RULES ══ -->
+<section class="rules-section" id="rules">
+  <div class="section-inner">
+    <span class="section-eyebrow">// competition rules</span>
+    <h2 class="section-title">The <span class="accent">Rules</span></h2>
+    <div class="rules-grid">
+      <div>
+        <div class="rules-block-title">📋 Entry Rules</div>
+        <div class="rule-item"><span class="rule-num">01</span><p class="rule-text">Employees may enter <strong>individually or form teams of up to 3 members</strong>.</p></div>
+        <div class="rule-item"><span class="rule-num">02</span><p class="rule-text">Each team may <strong>submit multiple projects</strong>.</p></div>
+        <div class="rule-item"><span class="rule-num">03</span><p class="rule-text">Each employee may join <strong>one team only</strong>.</p></div>
+        <div class="rule-item"><span class="rule-num">04</span><p class="rule-text"><strong>Team membership cannot be changed</strong> after final sign-up.</p></div>
+        <div class="rule-item"><span class="rule-num">05</span><p class="rule-text">Submissions can be <strong>brand-new projects or enhanced versions</strong> of previous projects — enhancements must be clearly specified.</p></div>
+        <div class="rule-item"><span class="rule-num">06</span><p class="rule-text"><strong>Web Builder Creation is not eligible</strong> for this Hackathon. Use AI-powered creation tools and other supported development tools.<span class="rule-new">NEW</span></p></div>
+        <div class="rule-item"><span class="rule-num">07</span><p class="rule-text">All submissions must follow the official <a href="#" style="color:var(--cyan)">terms and conditions</a>. <em style="color:var(--gray);font-size:11px">(To be updated)</em></p></div>
+        <div style="margin-top:32px">
+          <div class="rules-block-title" style="font-size:14px;color:var(--gray-mid);">📌 Additional Details</div>
+          <ul class="submission-list">
+            <li>After sign-up you'll receive a notification email with your team ID.</li>
+            <li>To submit, fill out the submission form with your team ID and the project URL.</li>
+            <li>To submit multiple projects, complete a separate form for each using the same team ID.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="rules-block-title" style="color:var(--purple-light)">📦 All Submissions Must Include</div>
+        <ul class="submission-list">
+          <li>Team ID / Team name</li>
+          <li>Each team member's role and responsibilities</li>
+          <li>Title of the submitted project <em>English titles strongly encouraged for global visibility</em></li>
+          <li>A description of the design concept</li>
+          <li>Project URL / Profile URL</li>
+          <li>Category selection</li>
+          <li>If your project supports cross-device compatibility, attach screenshots or short clips running on PC, iOS, Android, and VR <em>Gather all supporting materials into a single file — this may affect your final evaluation</em></li>
+          <li>List all AI tools or methods used in creating the project <em>e.g. generative AI for images, text, voice, behaviours — corresponds to Best AI Integration Award</em></li>
+          <li>Project guidelines: number of levels, mission objectives, how to progress or unlock stages</li>
+          <li>If submitting an enhanced previous project, attach files explaining the improvements <em>e.g. PPT, Word, video</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Category-specific rules -->
+    <div style="margin-top:60px">
+      <span class="section-eyebrow">// category-specific rules</span>
+      <h3 style="font-family:'Roboto',sans-serif;font-size:26px;font-weight:700;margin-bottom:8px;">Additional Rules <span style="background:var(--grad-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">by Category</span></h3>
+      <p style="color:var(--gray-mid);font-size:13px;margin-bottom:28px;">Two categories have specific requirements in addition to the general rules above.</p>
+      <div class="cat-rules-grid">
+        <div class="cat-rule-card">
+          <div class="cat-rule-header" style="background:rgba(224,64,251,.06);border-bottom-color:rgba(224,64,251,.15)">
+            <span style="font-size:18px">🤖</span><span style="color:var(--pink)">AI Agent &amp; Interaction</span>
+          </div>
+          <div class="cat-rule-body">
+            <ul>
+              <li>Projects <strong>must utilise AI tokens</strong> and incorporate AI Agents into the experience or interaction design.</li>
+              <li>Teams may <strong>apply for AI token support</strong> through the VIVERSE Token Gateway program.<em>Application deadline: 22 Jun, 23:59 TW Time · Results announced: 30 Jun, 23:59 TW Time</em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="cat-rule-card">
+          <div class="cat-rule-header" style="background:rgba(245,158,11,.06);border-bottom-color:rgba(245,158,11,.15)">
+            <span style="font-size:18px">🎬</span><span style="color:var(--gold)">Short-Form Drama</span>
+          </div>
+          <div class="cat-rule-body">
+            <ul>
+              <li>Entries must include <strong>at least six videos</strong>, each at least <strong>two minutes long</strong>.</li>
+              <li>All submissions must be in <strong>vertical (9:16) format</strong>.</li>
+              <li>AI tools <strong>must be used</strong> during production. Final work does not need to be fully AI-generated.</li>
+              <li><strong>Drama synopsis must be submitted by 1 Aug, 23:59 TW Time.</strong><em>Late submission may affect judging eligibility.</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ TIMELINE ══ -->
+<section class="timeline-section" id="dates">
+  <div class="section-inner">
+    <span class="section-eyebrow">// important dates</span>
+    <h2 class="section-title" style="margin-bottom:60px">Key <span class="accent">Dates</span></h2>
+    <div class="countdown-block">
+      <span class="countdown-label">// submission deadline</span>
+      <div class="countdown-title">Project Submissions Close — 21 August 2026, 23:59 PT</div>
+      <div class="countdown-digits">
+        <div class="countdown-unit"><span class="countdown-num" id="cd-days">00</span><span class="countdown-unit-label">Days</span></div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-unit-label">Hours</span></div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-unit-label">Minutes</span></div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-unit-label">Seconds</span></div>
+      </div>
+    </div>
+    <div class="timeline-list">
+      <div class="timeline-item"><div class="timeline-date">15 Jun</div><div class="timeline-dot-col"><div class="timeline-dot"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🚀 Launch — Announcement &amp; Page Live</strong><p>Announcement email sent by Cher's office. Hackathon III landing page goes live on myHTC.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">15–26 Jun</div><div class="timeline-dot-col"><div class="timeline-dot"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>✍️ Team Sign-Up Open</strong><p>10 working days. Register via the announcement email link.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">22–26 Jun</div><div class="timeline-dot-col"><div class="timeline-dot cyan"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🎓 Workshops — 5 Sessions (EN &amp; CN)</strong><p>Daily workshops. English: 10:00 AM PST · Chinese: 4:00 PM UTC+8. See Workshop Library below.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">1 Aug</div><div class="timeline-dot-col"><div class="timeline-dot gold"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🎬 Short-Form Drama Synopsis Deadline</strong><p>Short-Form Drama entrants must submit a synopsis by 1 Aug, 23:59 TW Time. Late submissions may affect eligibility.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">29 Jun–21 Aug</div><div class="timeline-dot-col"><div class="timeline-dot purple"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🌍 Project Submissions Open</strong><p>40 working days to build and submit. Hard deadline: 21 Aug, 23:59 PT.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">29 Jun–15 Oct</div><div class="timeline-dot-col"><div class="timeline-dot pink"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>❤️ Fan Favourite Voting Open</strong><p>Open to everyone — employees, friends, and family worldwide. Highest likes + followers wins.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">31 Aug–11 Sep</div><div class="timeline-dot-col"><div class="timeline-dot purple"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>⚖️ 1st-Round Judge Review</strong><p>10 working days of judging, followed by 3–5 days consolidation.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">18 Sep</div><div class="timeline-dot-col"><div class="timeline-dot pink"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>📣 1st-Round Finalists Announced</strong><p>Shortlisted teams notified. Appeal window opens same day.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">18–24 Sep</div><div class="timeline-dot-col"><div class="timeline-dot pink"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>📝 Appeal Submissions</strong><p>5-day window for appeals (TW time zone).</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">29 Sep–15 Oct</div><div class="timeline-dot-col"><div class="timeline-dot purple"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🎤 2nd-Round Judging (Presentations)</strong><p>Finalists present to judges over 10–12 working days.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">16–30 Oct</div><div class="timeline-dot-col"><div class="timeline-dot pink"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🔍 Final Review &amp; Consolidation</strong><p>Judges consolidate scores and finalise results.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">October 2026</div><div class="timeline-dot-col"><div class="timeline-dot gold"></div><div class="timeline-line"></div></div><div class="timeline-content"><strong>🏆 Winners Announced</strong><p>Full winner announcement via email and myHTC.</p></div></div>
+    </div>
+    <div style="text-align:center;margin-top:48px;"><a href="#" class="btn-primary">Submit Your Project →</a></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ WORKSHOPS ══ -->
+<section class="workshops-section" id="workshops">
+  <div class="section-inner">
+    <span class="section-eyebrow">// workshop library</span>
+    <h2 class="section-title" style="margin-bottom:16px">Level Up <span class="accent">Fast.</span></h2>
+    <p class="section-lead" style="margin-bottom:48px">Five live workshops, 22–26 June. English sessions 10:00–11:00 AM PST · Chinese sessions 4:00–5:00 PM UTC+8. Covering AI tools, VIVERSE SDK, AI Agents, Token Gateway, and winner inspiration.</p>
+
+    <span class="workshops-label">English Sessions — 10:00–11:00 AM PST</span>
+    <div class="workshop-grid">
+      <div class="workshop-card"><div class="workshop-thumb">🚀</div><div class="workshop-info"><div class="workshop-title">Hackathon III Overview &amp; VIVERSE Highlights</div><div class="workshop-meta">Michael Morran · Categories, criteria, awards, timeline, new SDK, OpenBrush, PlayCanvas v4</div><div class="workshop-date">Mon 22 Jun</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb">🤖</div><div class="workshop-info"><div class="workshop-title">Building Experiences with AI Tools</div><div class="workshop-meta">David Katz · Cursor, Claude, Unity MCP · Sample project sharing</div><div class="workshop-date">Tue 23 Jun</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb">🧠</div><div class="workshop-info"><div class="workshop-title">VIVERSE AI Agent Integration</div><div class="workshop-meta">Andranik Aslanyan · AI Agents in interactive experiences · Dungeon Master demo</div><div class="workshop-date">Wed 24 Jun</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb">⚙️</div><div class="workshop-info"><div class="workshop-title">VIVERSE AI Services &amp; Dev Resources</div><div class="workshop-meta">Kelvin Yung · Token Gateway · VIVE Morph AI templates</div><div class="workshop-date">Thu 25 Jun</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb">🏆</div><div class="workshop-info"><div class="workshop-title">Hackathon II Winner Sharing</div><div class="workshop-meta">Marc Moukarzel · Lanterns Heart</div><div class="workshop-date">Fri 26 Jun</div></div></div>
+    </div>
+
+    <span class="workshops-label" style="border-color:var(--purple-light)">Chinese Sessions — 16:00–17:00 UTC+8</span>
+    <div class="workshop-grid">
+      <div class="workshop-card"><div class="workshop-thumb" style="background:linear-gradient(135deg,#1A0A2E,#2E1A3E)">🚀</div><div class="workshop-info"><div class="workshop-title">Hackathon III 賽事介紹與 VIVERSE 亮點更新</div><div class="workshop-meta">Chelsea Chen, Roy Chiang</div><div class="workshop-date">Mon 22 Jun</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb" style="background:linear-gradient(135deg,#1A0A2E,#2E1A3E)">🤖</div><div class="workshop-info"><div class="workshop-title">AI 創作工具與內容開發實戰</div><div class="workshop-meta">Howie Chen, Ziyong Kok, Larry Lai</div><div class="workshop-date">Tue 23 Jun</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb" style="background:linear-gradient(135deg,#1A0A2E,#2E1A3E)">🧠</div><div class="workshop-info"><div class="workshop-title">VIVERSE AI Agent 整合實戰</div><div class="workshop-meta">Albert Chin, Tim Wen · Molecule Lab, RoundTable AI demos</div><div class="workshop-date">Wed 24 Jun</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb" style="background:linear-gradient(135deg,#1A0A2E,#2E1A3E)">⚙️</div><div class="workshop-info"><div class="workshop-title">VIVERSE AI 服務與開發資源介紹</div><div class="workshop-meta">Young Yeh · Token Gateway · VIVE Morph</div><div class="workshop-date">Thu 25 Jun</div></div></div>
+      <div class="workshop-card"><div class="workshop-thumb" style="background:linear-gradient(135deg,#1A0A2E,#2E1A3E)">🏆</div><div class="workshop-info"><div class="workshop-title">Hackathon II 得獎作品分享</div><div class="workshop-meta">Joseph Lien, Lilian Huang, Daniel.S Chang · Echo of Color, Van Gogh, MeowLingo</div><div class="workshop-date">Fri 26 Jun</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJECTS SHOWCASE ══ -->
+<section id="inspiration" style="background:var(--dark);border-top:1px solid rgba(79,216,245,.08);">
+  <div class="section-inner" style="padding-bottom:60px;">
+    <span class="section-eyebrow">// get inspired</span>
+    <h2 class="section-title" style="margin-bottom:8px;">See What's <span class="accent">Possible.</span></h2>
+    <p class="section-lead" style="margin-bottom:56px;">Browse previous finalists and standout projects from VIVERSE. Click any card to explore it live.</p>
+
+    <!-- Row 1: Previous Finalists -->
+    <div style="margin-bottom:48px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <h3 style="font-family:'Roboto',sans-serif;font-size:18px;font-weight:700;color:var(--white);display:flex;align-items:center;gap:10px;">
+          <span style="background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🏆</span> Previous Finalists
+        </h3>
+        <span style="font-family:'Roboto',sans-serif;font-size:11px;color:var(--gray-mid);letter-spacing:.08em;text-transform:uppercase;">Hackathon II · 2025</span>
+      </div>
+      <div class="project-row" id="row-finalists">
+        <div class="pcard" data-url="https://www.viverse.com/wTNoUxb" data-name="Echo of Color" data-badge="🥇 1st + Best Creative"></div>
+        <div class="pcard" data-url="https://www.viverse.com/eQ9bFW9" data-name="Van Gogh — The Vanished Painting" data-badge="🥇 Winner"></div>
+        <div class="pcard" data-url="https://www.viverse.com/mRx7iAa" data-name="BearRun" data-badge="🏅 Finalist"></div>
+        <div class="pcard" data-url="https://www.viverse.com/HaNkraZ" data-name="MeowLingo" data-badge="🏅 Finalist"></div>
+        <div class="pcard" data-url="https://www.viverse.com/HVDUqY4" data-name="Hackout" data-badge="🏅 Finalist"></div>
+        <div class="pcard" data-url="https://www.viverse.com/8szKhXA" data-name="MiGO!" data-badge="🏅 Finalist"></div>
+        <div class="pcard" data-url="https://www.viverse.com/NVjVCoA" data-name="Dungeon Master" data-badge="🏅 Finalist"></div>
+        <div class="pcard" data-url="https://worlds.viverse.com/htZDNiu" data-name="Lanterns Heart" data-badge="🏅 Finalist"></div>
+      </div>
+    </div>
+
+    <!-- Row 2: Extra Inspiration -->
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <h3 style="font-family:'Roboto',sans-serif;font-size:18px;font-weight:700;color:var(--white);display:flex;align-items:center;gap:10px;">
+          <span style="color:var(--c-purple-light);">✨</span> Extra Inspiration
+        </h3>
+        <span style="font-family:'Roboto',sans-serif;font-size:11px;color:var(--gray-mid);letter-spacing:.08em;text-transform:uppercase;">Standout VIVERSE Projects</span>
+      </div>
+      <div class="project-row" id="row-inspiration">
+        <div class="pcard" data-url="https://www.viverse.com/wjk2q35" data-name="Flow Line"></div>
+        <div class="pcard" data-url="https://www.viverse.com/YRrXVGj" data-name="Creator Playground"></div>
+        <div class="pcard" data-url="https://www.viverse.com/NbuFNCa" data-name="Big Daddy Kane"></div>
+        <div class="pcard" data-url="https://www.viverse.com/NT8vChy" data-name="Alphaputt"></div>
+        <div class="pcard" data-url="https://www.viverse.com/eiDnBnp" data-name="VIVERSE Idol Concert"></div>
+        <div class="pcard" data-url="https://www.viverse.com/bfT7CGY" data-name="Vortex 9"></div>
+        <div class="pcard" data-url="https://www.viverse.com/KG6XZmH" data-name="The Art Collector"></div>
+        <div class="pcard" data-url="https://www.viverse.com/j2dLHNf" data-name="Bloxd.io"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.project-row {
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  padding-bottom:12px;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(79,216,245,.3) transparent;
+}
+.project-row::-webkit-scrollbar{height:4px;}
+.project-row::-webkit-scrollbar-track{background:transparent;}
+.project-row::-webkit-scrollbar-thumb{background:rgba(79,216,245,.3);border-radius:2px;}
+
+.pcard {
+  flex:0 0 220px;
+  scroll-snap-align:start;
+  background:var(--dark-3);
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.07);
+  cursor:pointer;
+  transition:transform .2s,border-color .2s;
+  text-decoration:none;
+  display:block;
+  position:relative;
+}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(79,216,245,.35);}
+
+.pcard-thumb {
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  display:block;
+  background:linear-gradient(135deg,#1a1a2e,#16213e);
+}
+.pcard-thumb-placeholder {
+  width:100%;
+  aspect-ratio:16/10;
+  background:linear-gradient(135deg,#1a1a2e,#16213e);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+}
+.pcard-body{padding:12px 14px 14px;}
+.pcard-badge {
+  display:inline-block;
+  font-size:9px;
+  font-family:'Roboto',sans-serif;
+  font-weight:700;
+  letter-spacing:.06em;
+  color:var(--c-yellow);
+  background:rgba(245,200,66,.1);
+  border:1px solid rgba(245,200,66,.25);
+  border-radius:100px;
+  padding:2px 8px;
+  margin-bottom:7px;
+  text-transform:uppercase;
+}
+.pcard-name {
+  font-family:'Roboto',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  color:var(--white);
+  line-height:1.3;
+  margin-bottom:8px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.pcard-meta {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:'Roboto',sans-serif;
+  font-size:11px;
+  color:var(--n40);
+}
+.pcard-meta span { display:flex;align-items:center;gap:4px; }
+.pcard-link {
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:10px;
+  font-size:10px;
+  font-family:'Roboto',sans-serif;
+  font-weight:600;
+  color:var(--v-blue);
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  text-decoration:none;
+  transition:color .15s;
+}
+.pcard-link:hover{color:var(--c-teal);}
+</style>
+
+<script>
+// Build VIVERSE-style project cards with live OG image fetching
+(function() {
+  const cards = document.querySelectorAll('.pcard');
+
+  // Known OG image UUIDs scraped from VIVERSE (fallback if fetch blocked)
+  const knownImages = {
+    'wTNoUxb': 'a47f820d-4975-4651-8186-72176f1dc3bd',
+  };
+
+  // Gradient placeholder colours per card index
+  const placeholderGrads = [
+    ['#1a1a2e','#16213e'],['#0d1b2a','#1b263b'],['#1c0a2e','#2d0a4e'],
+    ['#0a2e1a','#0a4e2d'],['#2e1a0a','#4e2d0a'],['#0a1a2e','#0a2d4e'],
+    ['#2e0a1a','#4e0a2d'],['#1a2e0a','#2d4e0a'],
+  ];
+
+  cards.forEach((card, i) => {
+    const url = card.dataset.url;
+    const name = card.dataset.name;
+    const badge = card.dataset.badge;
+    const slug = url.split('/').pop();
+    const grad = placeholderGrads[i % placeholderGrads.length];
+
+    // Build card shell immediately with placeholder
+    card.innerHTML = `
+      <div class="pcard-thumb-placeholder" style="background:linear-gradient(135deg,${grad[0]},${grad[1]})">
+        <span style="opacity:.4;font-size:28px">🌐</span>
+      </div>
+      <div class="pcard-body">
+        ${badge ? `<div class="pcard-badge">${badge}</div>` : ''}
+        <div class="pcard-name" title="${name}">${name}</div>
+        <div class="pcard-meta">
+          <span>👁 —</span>
+          <span>❤️ —</span>
+        </div>
+        <a class="pcard-link" href="${url}" target="_blank" rel="noopener">Open in VIVERSE ↗</a>
+      </div>`;
+
+    card.addEventListener('click', e => {
+      if (!e.target.closest('.pcard-link')) {
+        window.open(url, '_blank', 'noopener');
+      }
+    });
+
+    // Try to load OG image via a proxy approach
+    if (knownImages[slug]) {
+      const imgUrl = `https://world-assets.viverse.com/assets/${knownImages[slug]}`;
+      const img = new Image();
+      img.onload = () => {
+        const ph = card.querySelector('.pcard-thumb-placeholder');
+        if (ph) {
+          const el = document.createElement('img');
+          el.className = 'pcard-thumb';
+          el.src = imgUrl;
+          el.alt = name;
+          ph.replaceWith(el);
+        }
+      };
+      img.src = imgUrl;
+    }
+  });
+})();
+</script>
+
+<div class="section-divider"></div>
+
+
+<!-- ══ SUPPORT & RESOURCES ══ -->
+<section id="support" style="background:var(--dark);border-top:1px solid rgba(79,216,245,.08);">
+  <div class="section-inner">
+    <span class="section-eyebrow">// support &amp; resources</span>
+    <h2 class="section-title">Get <span class="accent">Help.</span></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px;">
+      <div>
+        <h3 style="font-family:'Roboto',sans-serif;font-size:16px;font-weight:700;color:var(--cyan);margin-bottom:20px;">📚 Resources</h3>
+        <ul class="submission-list">
+          <li><a href="https://create.viverse.com/9iBsmd4" target="_blank" style="color:var(--cyan)">World Sharing Example ↗</a></li>
+          <li><a href="https://docs.viverse.com/" target="_blank" style="color:var(--cyan)">Introduction to Creator Tools ↗</a></li>
+          <li><a href="https://developer.playcanvas.com/user-manual/editor/" target="_blank" style="color:var(--cyan)">PlayCanvas User Manual ↗</a></li>
+          <li><a href="https://docs.viverse.com/publishing-with-your-viverse-account" target="_blank" style="color:var(--cyan)">Using the VIVERSE Studio to publish ↗</a></li>
+          <li><a href="#" style="color:var(--cyan)">View FAQ ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-family:'Roboto',sans-serif;font-size:16px;font-weight:700;color:var(--purple-light);margin-bottom:20px;">💬 Online Support</h3>
+        <ul class="submission-list">
+          <li>If you have specific questions about your project, join the Teams chat where someone will be able to help.</li>
+          <li><a href="https://teams.microsoft.com/l/channel/19:22c586316ccd4a6bad63c67d48d58084%40thread.tacv2/VIVERSE%20Hackathon_EN?groupId=7e43416e-145c-4f73-82ed-491dc93e509f&tenantId=afb5d3cf-2693-47e7-ade9-696a806ba95a" target="_blank" style="color:var(--cyan)">Online Support (English Teams Group) ↗</a></li>
+          <li><a href="https://teams.microsoft.com/l/channel/19:0e8c4764049f4e769a47439cacdefc1e%40thread.tacv2/VIVERSE%20Hackathon_CN?groupId=7e43416e-145c-4f73-82ed-491dc93e509f&tenantId=afb5d3cf-2693-47e7-ade9-696a806ba95a" target="_blank" style="color:var(--cyan)">Online Support (Chinese Teams Group) ↗</a></li>
+          <li>Contact: <a href="mailto:hackathon@htc.com" style="color:var(--cyan)">hackathon@htc.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ TERMS & GUIDELINES ══ -->
+<section id="terms" style="background:var(--dark-2);border-top:1px solid rgba(79,216,245,.08);">
+  <div class="section-inner">
+    <span class="section-eyebrow">// terms &amp; guidelines</span>
+    <h2 class="section-title">Official <span class="accent">Guidelines</span></h2>
+    <div style="max-width:900px;">
+      <div style="margin-bottom:32px;">
+        <h3 style="font-family:'Roboto',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);margin-bottom:12px;">1. Intellectual Property &amp; Content Ownership</h3>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">All content created by employees for the VIVERSE Hackathon III ("Content") shall remain the intellectual property of the employee. Employees shall take full responsibility for their Content.</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">HTC shall have a perpetual, worldwide, royalty-free, irrevocable, and sublicensable license to use, modify, reproduce, distribute, display, and create derivative works of the Content for promotional and educational purposes, including but not limited to social media, marketing campaigns, and training materials.</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;">Employees are obligated to modify their work if any IP infringement or breach of applicable laws is identified.</p>
+      </div>
+      <div style="margin-bottom:32px;">
+        <h3 style="font-family:'Roboto',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);margin-bottom:12px;">2. Confidential Information &amp; Approved Resources</h3>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">Employees must not use or disclose any "HTC Highly Confidential Information" and "HTC Confidential Information" into the content.</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;">Employees shall ensure that any third-party content (such as images, music, or text) incorporated into the Content must be properly licensed to avoid copyright infringement.</p>
+      </div>
+      <div style="margin-bottom:32px;">
+        <h3 style="font-family:'Roboto',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);margin-bottom:12px;">3. Privacy &amp; Personal Information</h3>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">Employees must not include or share any personal information (such as names, images, or contact details of individuals).</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;">HTC is not responsible for any privacy violations resulting from employees' failure to obtain proper consent before including personal information in their content.</p>
+      </div>
+      <div style="margin-bottom:32px;">
+        <h3 style="font-family:'Roboto',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);margin-bottom:12px;">4. VIVERSE Terms of Use</h3>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;">All Content must adhere to the <a href="https://www.viverse.com/terms-of-use" target="_blank" style="color:var(--cyan)">VIVERSE Terms of Use ↗</a>.</p>
+      </div>
+      <div style="margin-bottom:32px;">
+        <h3 style="font-family:'Roboto',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);margin-bottom:12px;">5. HTC Resources</h3>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">Any costs incurred for VIVERSE Hackathon III will not be reimbursed unless pre-approved by HTC.</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">Employees must not use HTC resources to conduct unauthorized access, testing, or interference with HTC's or third-party systems, networks, or data.</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">Any attempt to exploit HTC resources for unauthorized activities, including penetration testing, data scraping, or system manipulation, is strictly prohibited.</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;">Employees must not use company email for any third-party services and resources.</p>
+      </div>
+      <div>
+        <h3 style="font-family:'Roboto',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);margin-bottom:12px;">6. General</h3>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">VIVERSE Hackathon III encourages employees to unleash imagination and rewards employees creating winning Content. Participation and performance will not impact employees' work performance evaluations.</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">HTC reserves the right to take any necessary action, including but not limited to suspension or removal, if HTC has a reasonable belief that any Content may involve illegal activities, infringe intellectual property rights, or otherwise violate applicable laws or company policies.</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">Any Content found to be plagiarized, infringing on third-party rights, or violating applicable laws will be removed without prior notice.</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">By participating in the VIVERSE Hackathon III, employees acknowledge and agree to abide by these guidelines. Failure to comply may result in disqualification and other appropriate actions as determined by HTC.</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">HTC contractors, dispatched employees and other staff without an employment relationship with HTC do not need to participate, but are welcome and encouraged to join voluntarily.</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;margin-bottom:8px;">Prizes will only be awarded to individuals who, at the time of award, are current HTC employees or engaged under a valid contracting or dispatching relationship. However, HTC reserves the sole discretion to determine and grant awards.</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.8;">The above control measures shall be supervised by each BU/Function Head.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══ FINAL CTA ══ -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <h2 class="final-cta-title">Your project.<br><span style="background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Build it.</span></h2>
+    <p class="final-cta-sub">No experience required. Just a big idea and the tools to make it real.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="#" class="btn-primary">Register Now →</a>
+      <a href="#" class="btn-secondary">繁體中文版</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const deadline = new Date('2026-08-21T23:59:00-07:00');
+function updateCountdown() {
+  const diff = deadline - new Date();
+  if (diff <= 0) { ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent='00'); return; }
+  const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+  document.getElementById('cd-days').textContent=String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent=String(s).padStart(2,'0');
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a:not(.nav-cta)');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(sec=>{if(window.scrollY>=sec.offsetTop-100)current=sec.id;});
+  navLinks.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+current?'var(--cyan)':'';});
+});
+</script>
+</body>
+</html>
